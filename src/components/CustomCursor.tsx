@@ -114,6 +114,7 @@ export default function CustomCursor() {
           width: 4,
           height: 4,
           backgroundColor: "#ffffff",
+          mixBlendMode: "difference",
           translateX: "-50%",
           translateY: "-50%",
           opacity: isVisible && !isHovering ? 1 : 0,

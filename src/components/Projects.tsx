@@ -1,166 +1,271 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
-import gsap from "gsap";
+import { useState } from "react";
+import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 import { projects, Project } from "@/lib/data";
-import { FiExternalLink } from "react-icons/fi";
+import MarginNote from "./MarginNote";
 
-export default function Projects() {
-  const containerRef = useRef<HTMLElement>(null);
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const [hoveredProject, setHoveredProject] = useState<string | null>(null);
+type FilterCategory = "all" | "frontend" | "fullstack";
 
-  // Categorize projects
-  const frontendIds = ["vrtx-concept", "vespera-home"];
-  const frontendProjects = projects.filter(p => frontendIds.includes(p.id));
-  const fullstackProjects = projects.filter(p => !frontendIds.includes(p.id));
+const FRONTEND_IDS = ["nivsss-heritage", "vrtx-concept", "vespera-home"];
 
-  // Find the hovered project data for the cursor
-  const hoveredProjectData = projects.find(p => p.id === hoveredProject);
+interface ProjectsProps {
+  onSelectProject: (project: Project) => void;
+}
 
-  useEffect(() => {
-    // GSAP quickTo for highly performant cursor tracking
-    const xTo = gsap.quickTo(cursorRef.current, "x", { duration: 0.6, ease: "power3" });
-    const yTo = gsap.quickTo(cursorRef.current, "y", { duration: 0.6, ease: "power3" });
+export default function Projects({ onSelectProject }: ProjectsProps) {
+  const [filter, setFilter] = useState<FilterCategory>("all");
 
-    const handleMouseMove = (e: MouseEvent) => {
-      // Center the custom cursor on the mouse
-      xTo(e.clientX - 150); // half of width (300)
-      yTo(e.clientY - 200); // half of height (400)
-    };
+  const filteredProjects = projects.filter((p) => {
+    if (filter === "frontend") return FRONTEND_IDS.includes(p.id);
+    if (filter === "fullstack") return !FRONTEND_IDS.includes(p.id);
+    return true;
+  });
 
-    window.addEventListener("mousemove", handleMouseMove);
-    
-    // Hide cursor when scrolling (since onMouseLeave doesn't fire when elements scroll out from under a stationary cursor)
-    const handleScroll = () => setHoveredProject(null);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (hoveredProject !== null) {
-      gsap.to(cursorRef.current, { scale: 1, opacity: 1, duration: 0.4, ease: "power2.out" });
-    } else {
-      gsap.to(cursorRef.current, { scale: 0.8, opacity: 0, duration: 0.4, ease: "power2.out" });
-    }
-  }, [hoveredProject]);
-
-  const renderProjectRow = (project: Project, index: number) => {
-    const num = `00-${index + 1}`;
-    
-    return (
-      <div
-        key={project.id}
-        onMouseEnter={() => setHoveredProject(project.id)}
-        onMouseLeave={() => setHoveredProject(null)}
-        className="group relative w-full border-b border-[var(--color-border)] py-12 md:py-20 px-4 md:px-12 transition-colors duration-500 hover:bg-[#050505]"
-      >
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-8 md:gap-16 relative z-10 pointer-events-none">
-          
-          {/* Left Column: Number & Title */}
-          <div className="flex flex-col md:flex-row gap-6 md:gap-24 md:w-2/3">
-            <span className="text-[var(--color-text-tertiary)] font-body text-xs md:text-sm uppercase tracking-[0.2em] mt-2 block">
-              {num} PREVIEW
-            </span>
-            
-            <h3 
-              className="font-body font-bold text-4xl sm:text-5xl md:text-7xl uppercase tracking-tighter text-[var(--color-text-primary)] group-hover:text-white transition-colors duration-500 pointer-events-auto inline-block"
-              onMouseEnter={() => setHoveredProject(null)}
-              onMouseLeave={() => setHoveredProject(project.id)}
-            >
-              {project.name}
-            </h3>
-          </div>
-
-          {/* Right Column: Description & Link */}
-          <div className="md:w-1/3 flex flex-col gap-8 md:mt-2">
-            <p 
-              className="font-heading italic text-xl md:text-2xl text-[var(--color-text-secondary)] leading-relaxed pointer-events-auto inline-block"
-              onMouseEnter={() => setHoveredProject(null)}
-              onMouseLeave={() => setHoveredProject(project.id)}
-            >
-              {project.tagline}. {project.description}
-            </p>
-
-            <div 
-              className="pointer-events-auto inline-block"
-              onMouseEnter={() => setHoveredProject(null)}
-              onMouseLeave={() => setHoveredProject(project.id)}
-            >
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 text-xs md:text-sm font-body uppercase tracking-[0.2em] text-[var(--color-text-tertiary)] hover:text-white transition-colors duration-300 relative z-50"
-                >
-                  View Live <FiExternalLink />
-                </a>
-              )}
-            </div>
-          </div>
-          
-        </div>
-      </div>
-    );
-  };
+  const tabs: Array<{ id: FilterCategory; label: string; count: number }> = [
+    { id: "all", label: "All", count: projects.length },
+    {
+      id: "frontend",
+      label: "Frontend & UI",
+      count: projects.filter((p) => FRONTEND_IDS.includes(p.id)).length,
+    },
+    {
+      id: "fullstack",
+      label: "Software & SaaS",
+      count: projects.filter((p) => !FRONTEND_IDS.includes(p.id)).length,
+    },
+  ];
 
   return (
     <section
-      ref={containerRef}
       id="projects"
-      className="relative w-full min-h-screen py-32 md:py-40 bg-transparent text-white overflow-hidden"
+      className="relative w-full"
+      style={{ borderBottom: "1px solid var(--arch-border)" }}
     >
-      {/* Custom Cursor Image Reveal */}
+      <MarginNote
+        text="Click any card to peek inside"
+        className="top-24"
+        rotate={-2.5}
+      />
+
+      {/* Section Strip */}
       <div
-        ref={cursorRef}
-        className="fixed top-0 left-0 w-[300px] h-[400px] bg-[#111] border border-[#222] pointer-events-none z-50 overflow-hidden hidden md:flex items-center justify-center opacity-0 scale-80"
-        style={{ transformOrigin: "center center" }}
+        className="px-6 sm:px-8 py-4 flex items-center justify-between"
+        style={{ borderBottom: "1px solid var(--arch-border)" }}
       >
-        {hoveredProjectData && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-[var(--color-text-tertiary)]">
-            <span className="font-heading italic text-2xl mb-2">
-              {hoveredProjectData.name}
-            </span>
-            <span className="text-xs uppercase tracking-widest font-body">
-              Preview
-            </span>
-          </div>
-        )}
+        <span
+          className="font-mono-tech text-[11px] tracking-[0.14em]"
+          style={{ color: "var(--arch-accent)" }}
+        >
+          03 · Projects
+        </span>
+        <span
+          className="font-mono-tech text-[11px]"
+          style={{ color: "var(--arch-text-dim)" }}
+        >
+          {filteredProjects.length} shipped
+        </span>
       </div>
 
-      <div className="max-w-[90vw] mx-auto w-full flex flex-col gap-48 md:gap-64">
-        
-        {/* Category 1: Frontend & Creative */}
+      {/* Heading + Filter Pills */}
+      <div
+        className="px-6 sm:px-8 py-8 flex flex-col sm:flex-row sm:items-end justify-between gap-5"
+        style={{ borderBottom: "1px solid var(--arch-border)" }}
+      >
         <div>
-          <div className="mb-16 px-4 md:px-12">
-            <h2 className="font-heading italic text-5xl md:text-7xl text-[var(--color-text-secondary)]">
-              Frontend & UI
-            </h2>
-            <div className="w-full h-px bg-[var(--color-border)] mt-8"></div>
-          </div>
-          <div className="flex flex-col border-t border-[var(--color-border)]">
-            {frontendProjects.map((project, index) => renderProjectRow(project, index))}
-          </div>
+          <h2
+            className="font-heading italic text-3xl sm:text-4xl leading-tight"
+            style={{ color: "var(--arch-text)" }}
+          >
+            Selected{" "}
+            <span className="font-body not-italic font-bold uppercase tracking-tight">
+              Projects
+            </span>
+          </h2>
         </div>
 
-        {/* Category 2: Software & SaaS */}
-        <div>
-          <div className="mb-16 px-4 md:px-12">
-            <h2 className="font-heading italic text-5xl md:text-7xl text-[var(--color-text-secondary)]">
-              Software & SaaS
-            </h2>
-            <div className="w-full h-px bg-[var(--color-border)] mt-8"></div>
-          </div>
-          <div className="flex flex-col border-t border-[var(--color-border)]">
-            {fullstackProjects.map((project, index) => renderProjectRow(project, index))}
-          </div>
+        <div className="flex flex-wrap gap-1.5">
+          {tabs.map((tab) => {
+            const active = filter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFilter(tab.id)}
+                className="px-3 py-1.5 rounded-full font-mono-tech text-[11px] transition-colors cursor-pointer"
+                style={{
+                  backgroundColor: active
+                    ? "var(--arch-accent-soft)"
+                    : "var(--arch-surface-elevated)",
+                  border: active
+                    ? "1px solid var(--arch-accent-border)"
+                    : "1px solid var(--arch-border)",
+                  color: active ? "var(--arch-text)" : "var(--arch-text-muted)",
+                }}
+              >
+                {tab.label} ({tab.count})
+              </button>
+            );
+          })}
         </div>
+      </div>
 
+      {/* 2-Column Hairline Project Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2">
+        {filteredProjects.map((project, index) => {
+          const num = String(index + 1).padStart(2, "0");
+          const hasFeaturedSpan = filteredProjects.length % 2 === 1;
+          const isFeatured = hasFeaturedSpan && index === 0;
+          const gridIdx = hasFeaturedSpan ? index - 1 : index;
+          const isRightCol = !isFeatured && gridIdx % 2 === 1;
+          const borderTopClass = hasFeaturedSpan
+            ? index > 0
+              ? "border-t"
+              : ""
+            : index === 1
+            ? "border-t md:border-t-0"
+            : index >= 2
+            ? "border-t"
+            : "";
+          const hasValidGithub =
+            Boolean(project.githubUrl) && project.githubUrl !== "#";
+
+          return (
+            <div
+              key={project.id}
+              role="button"
+              tabIndex={0}
+              onClick={() => onSelectProject(project)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onSelectProject(project);
+                }
+              }}
+              className={`group flex flex-col justify-between p-6 text-left transition-colors duration-200 hover:bg-[var(--arch-surface-hover)] cursor-pointer ${
+                isFeatured ? "md:col-span-2" : isRightCol ? "md:border-l" : ""
+              } ${borderTopClass}`}
+              style={{
+                borderColor: "var(--arch-border)",
+              }}
+            >
+              <div>
+                {/* Top Row: Index + Links */}
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="font-mono-tech text-[11px] tracking-[0.16em]"
+                      style={{ color: "var(--arch-accent)" }}
+                    >
+                      {num}
+                    </span>
+                    {project.id === "nivsss-heritage" && (
+                      <span
+                        className="font-mono-tech text-[10px] uppercase tracking-[0.14em] px-2 py-0.5 rounded-full"
+                        style={{
+                          backgroundColor: "var(--arch-accent-soft)",
+                          border: "1px solid var(--arch-accent-border)",
+                          color: "var(--arch-accent)",
+                        }}
+                      >
+                        Featured
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    {hasValidGithub && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`${project.name} GitHub repository`}
+                        className="p-1.5 rounded-md transition-colors hover:bg-[var(--arch-accent-soft)]"
+                        style={{
+                          color: "var(--arch-text-muted)",
+                          border: "1px solid var(--arch-border)",
+                        }}
+                      >
+                        <FiGithub size={13} />
+                      </a>
+                    )}
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`Open ${project.name} live site`}
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md font-mono-tech text-[10px] uppercase tracking-wider transition-colors hover:bg-[var(--arch-accent-soft)]"
+                        style={{
+                          color: "var(--arch-text-muted)",
+                          border: "1px solid var(--arch-border)",
+                        }}
+                      >
+                        Live <FiArrowUpRight size={12} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                {/* Title & Tagline */}
+                <h3
+                  className="font-body font-bold text-xl tracking-tight mb-1 group-hover:translate-x-0.5 transition-transform duration-200"
+                  style={{ color: "var(--arch-text)" }}
+                >
+                  {project.name}
+                </h3>
+                <p
+                  className="font-heading italic text-sm mb-3"
+                  style={{ color: "var(--arch-accent)" }}
+                >
+                  {project.tagline}
+                </p>
+                <p
+                  className="text-xs sm:text-[13px] leading-relaxed line-clamp-3 mb-5"
+                  style={{ color: "var(--arch-text-muted)" }}
+                >
+                  {project.description}
+                </p>
+              </div>
+
+              {/* Bottom Tech Chips + Inspect Hint */}
+              <div className="flex items-center justify-between gap-2 pt-3" style={{ borderTop: "1px dashed var(--arch-border)" }}>
+                <div className="flex flex-wrap gap-1.5">
+                  {project.techStack.slice(0, 3).map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono-tech text-[10px] px-2 py-0.5 rounded"
+                      style={{
+                        backgroundColor: "var(--arch-surface-elevated)",
+                        border: "1px solid var(--arch-border)",
+                        color: "var(--arch-text-muted)",
+                      }}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                  {project.techStack.length > 3 && (
+                    <span
+                      className="font-mono-tech text-[10px] px-1.5 py-0.5"
+                      style={{ color: "var(--arch-text-dim)" }}
+                    >
+                      +{project.techStack.length - 3}
+                    </span>
+                  )}
+                </div>
+
+                <span
+                  className="font-mono-tech text-[10px] tracking-wider shrink-0 opacity-75 group-hover:opacity-100"
+                  style={{ color: "var(--arch-accent)" }}
+                >
+                  Peek inside →
+                </span>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

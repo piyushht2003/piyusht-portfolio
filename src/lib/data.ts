@@ -32,6 +32,7 @@ export interface ExperienceEntry {
   role: string;
   startDate: string;
   endDate: string;
+  summary?: string;
   description: string[];
   techStack: string[];
   location?: string;
@@ -110,59 +111,68 @@ export const navItems: NavItem[] = [
   { label: "Contact", href: "#contact" },
 ];
 
-export const bio = `Frontend engineer who builds fast, accessible, and visually compelling interfaces. I specialise in React & Next.js ecosystems and obsess over performance, motion design, and pixel-perfect craft. Currently crafting high-end e-commerce experiences as a freelance engineer.`;
+export const bio = `Frontend developer who builds fast, accessible, and visually compelling interfaces. I specialise in React & Next.js ecosystems and obsess over performance, motion design, and pixel-perfect craft.`;
 
 export const bioShort = `I build interfaces that feel alive — fast, fluid, and impossibly smooth.`;
 
 export const experience: ExperienceEntry[] = [
   {
-    id: "the-rare-store",
-    company: "The Rare Store",
-    role: "Freelance Frontend Engineer",
-    startDate: "May 2025",
-    endDate: "Present",
-    location: "Remote",
+    id: "nivsss-heritage",
+    company: "Nivsss Heritage",
+    role: "Frontend Developer Intern",
+    startDate: "March 2024",
+    endDate: "March 2025",
+    location: "Jabalpur, India",
+    summary:
+      "Worked on developing the company's web presence for an ethnic apparel business, building its website from the ground up.",
     description: [
-      "Architected and built a high-performance e-commerce storefront using Next.js 15 App Router with server components, achieving sub-second LCP on product pages.",
-      "Implemented advanced product filtering, search, and cart management with Redux Toolkit, reducing unnecessary re-renders by 35%.",
-      "Designed responsive, mobile-first layouts using Tailwind CSS and Framer Motion, reducing layout-related defects by 40% across QA cycles.",
-      "Integrated Firebase for real-time inventory updates and user authentication, supporting 99.9% uptime during flash sale events.",
+      "Developed responsive website interfaces using React.js, JavaScript, HTML, and Tailwind CSS.",
+      "Built landing pages and product detail pages for the apparel catalogue.",
+      "Created and refined multiple UI layouts to improve visual presentation and usability.",
+      "Implemented interactive contact and WhatsApp enquiry functionality.",
+      "Adapted website layouts for mobile, tablet, and desktop screens.",
     ],
-    techStack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Redux Toolkit",
-      "Tailwind CSS",
-      "Framer Motion",
-      "Firebase",
-    ],
-  },
-  {
-    id: "nivss-heritage",
-    company: "Nivss Heritage",
-    role: "Web Developer",
-    startDate: "Mar 2024",
-    endDate: "Apr 2025",
-    location: "Jabalpur, MP",
-    description: [
-      "Developed and maintained the company's web presence using modern JavaScript frameworks, improving page load performance by 30%.",
-      "Built reusable component libraries that accelerated feature delivery across multiple internal projects.",
-      "Collaborated with design and marketing teams to translate Figma mockups into responsive, production-ready interfaces.",
-      "Implemented SEO best practices and structured data, increasing organic traffic visibility.",
-    ],
-    techStack: [
-      "React",
-      "JavaScript",
-      "Node.js",
-      "Tailwind CSS",
-      "Git",
-      "Vercel",
-    ],
+    techStack: ["React.js", "JavaScript", "HTML", "Tailwind CSS"],
   },
 ];
 
 export const projects: Project[] = [
+  {
+    id: "nivsss-heritage",
+    name: "Nivsss Heritage",
+    tagline: "E-commerce Website | Frontend Development",
+    description:
+      "Designed and developed a web experience for an ethnic apparel business, focusing on product presentation, responsive layouts, and customer enquiries.",
+    techStack: ["React.js", "JavaScript", "HTML", "Tailwind CSS"],
+    features: [
+      {
+        title: "Ground-Up Interface",
+        description: "Built the website interface from scratch with React.js.",
+      },
+      {
+        title: "Product & Reusable UI",
+        description:
+          "Developed product-focused pages and reusable UI components.",
+      },
+      {
+        title: "Responsive Layouts",
+        description:
+          "Created responsive layouts across mobile, tablet, and desktop screen sizes.",
+      },
+      {
+        title: "Enquiry Flows",
+        description:
+          "Integrated WhatsApp and contact-based enquiry interactions.",
+      },
+      {
+        title: "Iterative Visual Craft",
+        description:
+          "Refined the visual design and catalogue presentation through multiple iterations.",
+      },
+    ],
+    liveUrl: "",
+    githubUrl: "",
+  },
   {
     id: "taskflow",
     name: "TaskFlow",

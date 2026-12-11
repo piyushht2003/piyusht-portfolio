@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { useTheme } from "./ThemeProvider";
 
 interface PreloaderProps {
   onComplete: () => void;
@@ -10,28 +11,37 @@ interface PreloaderProps {
 export default function Preloader({ onComplete }: PreloaderProps) {
   const [count, setCount] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
+  const { theme } = useTheme();
+  const isLight = theme === "light";
 
   useEffect(() => {
-    const duration = 2000;
+    const duration = 950;
     const steps = 100;
     const interval = duration / steps;
     let current = 0;
+    let pauseTimeout: ReturnType<typeof setTimeout> | undefined;
+    let exitFallback: ReturnType<typeof setTimeout> | undefined;
 
     const timer = setInterval(() => {
-      current += 1;
-      setCount(current);
+      current += 2;
       if (current >= steps) {
+        current = steps;
+        setCount(current);
         clearInterval(timer);
-        // Small pause at 100 before exit
-        setTimeout(() => {
+        pauseTimeout = setTimeout(() => {
           setIsVisible(false);
-          // Fallback just in case onExitComplete fails
-          setTimeout(onComplete, 1200);
-        }, 400);
+          exitFallback = setTimeout(onComplete, 550);
+        }, 180);
+      } else {
+        setCount(current);
       }
-    }, interval);
+    }, interval * 2);
 
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      if (pauseTimeout) clearTimeout(pauseTimeout);
+      if (exitFallback) clearTimeout(exitFallback);
+    };
   }, [onComplete]);
 
   const handleExitComplete = useCallback(() => {
@@ -43,84 +53,121 @@ export default function Preloader({ onComplete }: PreloaderProps) {
       {isVisible && (
         <motion.div
           key="preloader"
-          // Cinematic "sliding doors" exit
-          initial={{ y: "0%" }}
-          exit={{ y: "-100%" }}
-          transition={{
-            duration: 1.2,
-            ease: [0.76, 0, 0.24, 1], // premium custom easing
-          }}
-          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-black overflow-hidden"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="dot-matrix-bg fixed inset-0 z-[99999] flex items-center justify-center px-4 overflow-hidden"
         >
-          
-          {/* Subtle Purple Tease Glow (Matches Hero for blending) */}
-          <div 
-            className="absolute inset-0 z-0 pointer-events-none opacity-25"
+          {/* Centered Architectural Loading Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-w-[440px] rounded-2xl overflow-hidden shadow-xl"
             style={{
-              background: "radial-gradient(circle at center, #2e2245 0%, transparent 50%)"
+              backgroundColor: "var(--arch-surface)",
+              border: "1px solid var(--arch-border-strong)",
             }}
-          />
-          
-          {/* Central Typographic Lockup */}
-          <div className="flex flex-col items-center z-10 pointer-events-none">
-            <div className="overflow-hidden pb-[4vw] mb-[-6vw] px-4">
-              <motion.h1
-                initial={{ y: "100%" }}
-                animate={{ y: "0%" }}
-                transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
-                className="font-heading italic text-[14vw] md:text-[12vw] leading-[0.8] text-[#e5e5e5] tracking-tight"
-              >
-                Piyush
-              </motion.h1>
-            </div>
-            
-            <div className="overflow-hidden mt-4 md:mt-0 px-4 mix-blend-difference z-10 relative">
-              <motion.h1
-                initial={{ y: "-100%" }}
-                animate={{ y: "0%" }}
-                transition={{ duration: 1, ease: [0.76, 0, 0.24, 1], delay: 0.1 }}
-                className="font-body font-bold uppercase text-[11vw] md:text-[10vw] leading-[0.8] text-white tracking-tighter"
-              >
-                Thakur
-              </motion.h1>
-            </div>
-          </div>
+          >
+            {/* Top Pastel / Violet Gradient Accent Strip */}
+            <div
+              className="h-1.5 w-full"
+              style={{
+                background: isLight
+                  ? "linear-gradient(90deg, #6d28d9 0%, #60a5fa 55%, #fda4af 100%)"
+                  : "linear-gradient(90deg, #8b5cf6 0%, #38bdf8 55%, #f59e0b 100%)",
+              }}
+            />
 
-          {/* Bottom Loading Bar & Counter */}
-          <div className="absolute bottom-12 md:bottom-16 w-full px-8 md:px-24 flex flex-col md:flex-row items-center justify-between gap-4 z-10">
-            
-            {/* Loading Label */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="font-body text-xs md:text-sm uppercase tracking-[0.3em] text-[var(--color-text-tertiary)]"
+            {/* Header Row */}
+            <div
+              className="px-6 py-4 flex items-center justify-between"
+              style={{ borderBottom: "1px solid var(--arch-border)" }}
             >
-              Loading Experience
-            </motion.div>
+              <div className="flex items-center gap-2">
+                <span
+                  className="font-heading italic font-bold text-lg tracking-wider"
+                  style={{ color: "var(--arch-text)" }}
+                >
+                  PST
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs"
+                  style={{
+                    backgroundColor: isLight
+                      ? "#fef3c7"
+                      : "rgba(251, 191, 36, 0.14)",
+                    border: isLight
+                      ? "1px solid #fde68a"
+                      : "1px solid rgba(251, 191, 36, 0.3)",
+                  }}
+                >
+                  ✌️
+                </span>
+              </div>
 
-            {/* Center Bar */}
-            <div className="relative w-full md:w-1/3 h-[2px] bg-[#222] overflow-hidden">
-              <motion.div
-                className="absolute top-0 left-0 h-full bg-white"
-                initial={{ width: "0%" }}
-                animate={{ width: `${count}%` }}
-                transition={{ duration: 0.1, ease: "linear" }}
-              />
+              <span
+                className="font-mono-tech text-xs font-medium tabular-nums"
+                style={{ color: "var(--arch-accent)" }}
+              >
+                {String(count).padStart(3, "0")}%
+              </span>
             </div>
 
-            {/* Counter */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="font-heading italic text-3xl md:text-5xl text-white"
-            >
-              {String(count).padStart(3, "0")}<span className="text-xl md:text-2xl text-[var(--color-text-secondary)]">%</span>
-            </motion.div>
+            {/* Center Friendly Message */}
+            <div className="px-6 py-7">
+              <div
+                className="font-mono-tech text-[10px] uppercase tracking-[0.16em] mb-2"
+                style={{ color: "var(--arch-accent)" }}
+              >
+                HEY, I&apos;M PIYUSH. WELCOME IN!
+              </div>
+              <p
+                className="font-heading italic text-2xl sm:text-3xl leading-snug"
+                style={{ color: "var(--arch-text)" }}
+              >
+                Warming up the{" "}
+                <span className="font-body not-italic font-bold tracking-tight">
+                  canvas...
+                </span>
+              </p>
+            </div>
 
-          </div>
-          
+            {/* Bottom Progress Bar */}
+            <div
+              className="px-6 py-4 flex items-center justify-between gap-4"
+              style={{
+                borderTop: "1px solid var(--arch-border)",
+                backgroundColor: "var(--arch-surface-elevated)",
+              }}
+            >
+              <div
+                className="relative flex-1 h-1.5 rounded-full overflow-hidden"
+                style={{
+                  backgroundColor: isLight
+                    ? "rgba(20, 16, 38, 0.08)"
+                    : "rgba(255, 255, 255, 0.08)",
+                }}
+              >
+                <motion.div
+                  className="absolute top-0 left-0 h-full rounded-full"
+                  style={{ backgroundColor: "var(--arch-accent)" }}
+                  initial={{ width: "0%" }}
+                  animate={{ width: `${count}%` }}
+                  transition={{ duration: 0.08, ease: "linear" }}
+                />
+              </div>
+
+              <span
+                className="font-mono-tech text-[10px] uppercase tracking-wider shrink-0"
+                style={{ color: "var(--arch-text-dim)" }}
+              >
+                Portfolio
+              </span>
+            </div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

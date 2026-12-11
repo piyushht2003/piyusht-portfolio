@@ -2,31 +2,27 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { FiDownload } from "react-icons/fi";
+import { FiCommand, FiDownload, FiMoon, FiSearch, FiSun } from "react-icons/fi";
+import { useTheme } from "./ThemeProvider";
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
+  { label: "Work", href: "#experience" },
   { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
+  { label: "Stack", href: "#skills" },
+  { label: "Insights", href: "#insights" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+interface NavbarProps {
+  onOpenCommand: () => void;
+}
+
+export default function Navbar({ onOpenCommand }: NavbarProps) {
   const [activeSection, setActiveSection] = useState<string>("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
-  // Track scroll position for background change
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 100);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Track active section with IntersectionObserver
   useEffect(() => {
     const sectionIds = NAV_LINKS.map((l) => l.href.replace("#", ""));
     const observers: IntersectionObserver[] = [];
@@ -51,13 +47,8 @@ export default function Navbar() {
     return () => observers.forEach((o) => o.disconnect());
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
@@ -75,193 +66,202 @@ export default function Navbar() {
     []
   );
 
+  const pillSurface = "var(--arch-nav-bg)";
+  const pillBorder = "var(--arch-border-strong)";
+  const primaryInk = "var(--arch-text)";
+  const mutedInk = "var(--arch-text-muted)";
+
   return (
     <>
-      <motion.nav
-        initial={{ y: -100, opacity: 0 }}
+      <motion.header
+        initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.2, ease: [0.76, 0, 0.24, 1] as any }}
-        className="fixed top-5 left-2 right-2 z-40 px-6 md:px-12 py-4 flex items-center justify-between transition-colors duration-500"
-        style={{
-          backgroundColor: scrolled ? "rgba(5,2,8,0.85)" : "transparent",
-          backdropFilter: scrolled ? "blur(24px)" : "none",
-          WebkitBackdropFilter: scrolled ? "blur(24px)" : "none",
-        }}
+        transition={{ duration: 0.7, delay: 0.15, ease: [0.76, 0, 0.24, 1] }}
+        className="fixed top-4 left-0 right-0 z-40 px-4 pointer-events-none"
       >
-        {/* Logo */}
-        <a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+        <div
+          className="max-w-[820px] mx-auto px-3 sm:px-4 py-2 rounded-full flex items-center justify-between gap-2 backdrop-blur-xl pointer-events-auto transition-colors duration-300"
+          style={{
+            backgroundColor: pillSurface,
+            border: `1px solid ${pillBorder}`,
           }}
-          className="relative"
         >
-          <span
-            className="text-lg font-bold tracking-[0.1em]"
-            style={{
-              color: "#e5e5e5",
-              fontFamily: "var(--font-heading), sans-serif",
-            }}
-          >
-            PST
-          </span>
-        </a>
+          {/* Left: Monogram + Live Availability Dot */}
+          <div className="flex items-center gap-2.5 pl-1">
+            <a
+              href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className="flex items-center gap-2"
+            >
+              <span
+                className="font-heading italic text-base font-bold tracking-wider"
+                style={{ color: primaryInk }}
+              >
+                PST
+              </span>
+            </a>
+            <span
+              className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-mono-tech text-[10px] tracking-wider uppercase"
+              style={{
+                backgroundColor: "var(--arch-accent-soft)",
+                color: "var(--arch-accent)",
+                border: "1px solid var(--arch-accent-border)",
+              }}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              Open
+            </span>
+          </div>
 
-        {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-8">
-          {NAV_LINKS.map((link) => {
-            const sectionId = link.href.replace("#", "");
-            const isActive = activeSection === sectionId;
+          {/* Center: Desktop Pill Nav */}
+          <nav className="hidden md:flex items-center gap-1">
+            {NAV_LINKS.map((link) => {
+              const sectionId = link.href.replace("#", "");
+              const isActive = activeSection === sectionId;
 
-            return (
-              <li key={link.href} className="relative">
+              return (
                 <a
+                  key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="text-sm tracking-[0.08em] uppercase transition-colors duration-300"
+                  className="relative px-3 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-200"
                   style={{
-                    color: isActive ? "#e5e5e5" : "#777777",
-                    fontFamily: "var(--font-body), sans-serif",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.color = "#e5e5e5";
-                  }}
-                  onMouseLeave={(e) => {
-                    if (!isActive) {
-                      e.currentTarget.style.color = "#777777";
-                    }
+                    color: isActive ? primaryInk : mutedInk,
                   }}
                 >
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeNavPill"
+                      className="absolute inset-0 rounded-full -z-10"
+                      style={{
+                        backgroundColor: "var(--arch-accent-soft)",
+                        border: "1px solid var(--arch-accent-border)",
+                      }}
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    />
+                  )}
                   {link.label}
                 </a>
-                {/* Active dot */}
-                {isActive && (
-                  <motion.div
-                    layoutId="activeNavDot"
-                    className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full"
-                    style={{
-                      width: 4,
-                      height: 4,
-                      backgroundColor: "#e5e5e5",
-                    }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 380,
-                      damping: 30,
-                    }}
-                  />
-                )}
-              </li>
-            );
-          })}
-        </ul>
+              );
+            })}
+          </nav>
 
-        {/* Resume button — desktop */}
-        <a
-          href="/resume.pdf"
-          download
-          className="hidden md:flex items-center gap-2 px-5 py-2.5 rounded-full border border-[var(--color-border-hover)] bg-[rgba(255,255,255,0.04)] text-sm tracking-[0.08em] uppercase transition-all duration-300 hover:bg-[rgba(255,255,255,0.1)] hover:border-[var(--color-accent-active)]"
-          style={{
-            color: "#e5e5e5",
-            fontFamily: "var(--font-body), sans-serif",
-          }}
-        >
-          Resume <FiDownload size={14} />
-        </a>
+          {/* Right: Cmd+K, Theme Toggle, Resume */}
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onOpenCommand}
+              aria-label="Open command palette"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs transition-colors cursor-pointer"
+              style={{
+                color: mutedInk,
+                border: `1px solid ${pillBorder}`,
+              }}
+            >
+              <FiSearch size={13} />
+              <span className="hidden sm:inline-flex items-center gap-0.5 font-mono-tech text-[10px]">
+                <FiCommand size={10} />K
+              </span>
+            </button>
 
-        {/* Hamburger — mobile */}
-        <button
-          onClick={() => setMobileOpen((v) => !v)}
-          className="md:hidden relative w-8 h-8 flex flex-col items-center justify-center gap-[6px] cursor-pointer"
-          aria-label="Toggle menu"
-        >
-          <motion.span
-            animate={
-              mobileOpen
-                ? { rotate: 45, y: 4, backgroundColor: "#e5e5e5" }
-                : { rotate: 0, y: 0, backgroundColor: "#e5e5e5" }
-            }
-            transition={{ duration: 0.3, ease: [0.76, 0, 0.24, 1] as any }}
-            className="block w-6 h-[1.5px] origin-center"
-          />
-          <motion.span
-            animate={
-              mobileOpen
-                ? { rotate: -45, y: -4, backgroundColor: "#e5e5e5" }
-                : { rotate: 0, y: 0, backgroundColor: "#e5e5e5" }
-            }
-            transition={{ duration: 0.3, ease: [0.76, 0, 0.24, 1] as any }}
-            className="block w-6 h-[1.5px] origin-center"
-          />
-        </button>
-      </motion.nav>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+              className="p-2 rounded-full transition-colors cursor-pointer"
+              style={{
+                color: mutedInk,
+                border: `1px solid ${pillBorder}`,
+              }}
+            >
+              {theme === "dark" ? <FiSun size={13} /> : <FiMoon size={13} />}
+            </button>
 
-      {/* Mobile menu overlay */}
+            <a
+              href="/resume.pdf"
+              download
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors"
+              style={{
+                color: primaryInk,
+                backgroundColor: "var(--arch-accent-soft)",
+                border: "1px solid var(--arch-accent-border)",
+              }}
+            >
+              Resume <FiDownload size={12} />
+            </a>
+
+            {/* Mobile Hamburger */}
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              className="md:hidden relative w-8 h-8 flex flex-col items-center justify-center gap-[5px] cursor-pointer"
+              aria-label="Toggle menu"
+            >
+              <motion.span
+                animate={mobileOpen ? { rotate: 45, y: 3.5 } : { rotate: 0, y: 0 }}
+                transition={{ duration: 0.25 }}
+                className="block w-4 h-[1.5px]"
+                style={{ backgroundColor: primaryInk }}
+              />
+              <motion.span
+                animate={mobileOpen ? { rotate: -45, y: -3.5 } : { rotate: 0, y: 0 }}
+                transition={{ duration: 0.25 }}
+                className="block w-4 h-[1.5px]"
+                style={{ backgroundColor: primaryInk }}
+              />
+            </button>
+          </div>
+        </div>
+      </motion.header>
+
+      {/* Mobile Overlay */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             key="mobile-menu"
-            initial={{ clipPath: "inset(0 0 100% 0)" }}
-            animate={{ clipPath: "inset(0 0 0 0)" }}
-            exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] as any }}
-            className="fixed inset-0 z-35 flex flex-col items-center justify-center"
-            style={{ backgroundColor: "#050208" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-[35] flex flex-col items-center justify-center backdrop-blur-xl"
+            style={{ backgroundColor: "var(--arch-surface)" }}
           >
-            <nav className="flex flex-col items-center gap-8">
+            <nav className="flex flex-col items-center gap-6">
               {NAV_LINKS.map((link, i) => (
                 <motion.a
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: 0.15 + i * 0.07,
-                    ease: [0.215, 0.61, 0.355, 1] as any,
-                  }}
-                  className="text-3xl font-light tracking-[0.12em] uppercase transition-colors duration-300"
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.3, delay: i * 0.05 }}
+                  className="font-heading italic text-3xl tracking-wide"
                   style={{
                     color:
                       activeSection === link.href.replace("#", "")
-                        ? "#e5e5e5"
-                        : "#777777",
-                    fontFamily: "var(--font-heading), sans-serif",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.color = "#e5e5e5";
-                  }}
-                  onMouseLeave={(e) => {
-                    if (activeSection !== link.href.replace("#", "")) {
-                      e.currentTarget.style.color = "#777777";
-                    }
+                        ? "var(--arch-accent)"
+                        : "var(--arch-text)",
                   }}
                 >
                   {link.label}
                 </motion.a>
               ))}
-              <motion.a
+              <a
                 href="/resume.pdf"
                 download
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{
-                  duration: 0.5,
-                  delay: 0.15 + NAV_LINKS.length * 0.07,
-                  ease: [0.215, 0.61, 0.355, 1] as any,
-                }}
-                className="flex items-center gap-3 mt-4 px-8 py-3 rounded-full border border-[var(--color-border-hover)] bg-[rgba(255,255,255,0.04)] text-2xl font-light tracking-[0.12em] uppercase transition-all duration-300 hover:bg-[rgba(255,255,255,0.1)]"
+                className="mt-4 inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium"
                 style={{
-                  color: "#e5e5e5",
-                  fontFamily: "var(--font-heading), sans-serif",
+                  color: "var(--arch-text)",
+                  backgroundColor: "var(--arch-accent-soft)",
+                  border: "1px solid var(--arch-accent-border)",
                 }}
               >
-                Resume <FiDownload size={20} />
-              </motion.a>
+                Download Resume <FiDownload size={14} />
+              </a>
             </nav>
           </motion.div>
         )}

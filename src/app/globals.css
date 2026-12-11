@@ -1,7 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap");
 @import "tailwindcss";
 
 @theme {
-  /* ─── Color System ─── */
+  /* ─── Legacy Hero Color System (preserved for Hero + Preloader) ─── */
   --color-bg-primary: #000000;
   --color-bg-secondary: #050505;
   --color-bg-tertiary: #0a0a0a;
@@ -20,13 +21,15 @@
   /* ─── Fonts ─── */
   --font-heading: "Playfair Display", serif;
   --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-hand: "Caveat", cursive;
 
   /* ─── Animations ─── */
   --animate-float: float 6s ease-in-out infinite;
   --animate-pulse-subtle: pulse-subtle 4s ease-in-out infinite;
   --animate-grain: grain 8s steps(10) infinite;
   --animate-bounce-slow: bounce-slow 2s ease-in-out infinite;
-  --animate-marquee: marquee 25s linear infinite;
+  --animate-marquee: marquee 28s linear infinite;
 
   @keyframes float {
     0%, 100% { transform: translateY(0px) rotate(0deg); }
@@ -62,6 +65,56 @@
   }
 }
 
+/* ─── Architectural Theme Tokens (Paper Light default / Obsidian + Violet) ─── */
+:root,
+html.light {
+  --arch-canvas: #f5f4f9;
+  --arch-surface: #ffffff;
+  --arch-surface-elevated: #f8f7fc;
+  --arch-surface-hover: #efedf8;
+  --arch-border: rgba(20, 16, 38, 0.1);
+  --arch-border-strong: rgba(20, 16, 38, 0.2);
+  --arch-text: #14121d;
+  --arch-text-muted: #5c576e;
+  --arch-text-dim: #8a849c;
+  --arch-accent: #6d28d9;
+  --arch-accent-strong: #5b21b6;
+  --arch-accent-soft: rgba(109, 40, 217, 0.09);
+  --arch-accent-border: rgba(109, 40, 217, 0.3);
+  --arch-dot: rgba(109, 40, 217, 0.14);
+  --arch-nav-bg: rgba(255, 255, 255, 0.85);
+  --arch-modal-bg: rgba(255, 255, 255, 0.98);
+  --hero-bg: #faf9fd;
+  --hero-glow: #ddd6fe;
+  --hero-title: #1e1b29;
+  --hero-subtitle: #14121d;
+  --hero-muted: #5c576e;
+}
+
+html.dark {
+  --arch-canvas: #060609;
+  --arch-surface: #0a0a0e;
+  --arch-surface-elevated: #111118;
+  --arch-surface-hover: #161621;
+  --arch-border: rgba(255, 255, 255, 0.085);
+  --arch-border-strong: rgba(255, 255, 255, 0.16);
+  --arch-text: #ededf2;
+  --arch-text-muted: #9393a3;
+  --arch-text-dim: #606072;
+  --arch-accent: #a78bfa;
+  --arch-accent-strong: #7c3aed;
+  --arch-accent-soft: rgba(139, 92, 246, 0.14);
+  --arch-accent-border: rgba(167, 139, 250, 0.35);
+  --arch-dot: rgba(167, 139, 250, 0.15);
+  --arch-nav-bg: rgba(10, 10, 15, 0.82);
+  --arch-modal-bg: rgba(12, 12, 18, 0.96);
+  --hero-bg: #000000;
+  --hero-glow: #2e2245;
+  --hero-title: #e5e5e5;
+  --hero-subtitle: #ffffff;
+  --hero-muted: #777777;
+}
+
 /* ─── Global Styles ─── */
 @layer base {
   * {
@@ -77,8 +130,8 @@
 
   body {
     font-family: var(--font-body);
-    background-color: var(--color-bg-primary);
-    color: var(--color-text-primary);
+    background-color: var(--arch-canvas);
+    color: var(--arch-text);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -91,22 +144,22 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-bg-primary);
+  background: var(--arch-canvas);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-accent);
+  background: var(--arch-accent-strong);
   border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-accent-active);
+  background: var(--arch-accent);
 }
 
 /* ─── Selection ─── */
 ::selection {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--color-text-primary);
+  background: rgba(139, 92, 246, 0.26);
+  color: var(--arch-text);
 }
 
 /* ─── Grain Texture Overlay ─── */
@@ -122,7 +175,29 @@
   pointer-events: none;
   z-index: 9998;
   animation: var(--animate-grain);
-  opacity: 0.3;
+  opacity: 0.25;
+}
+
+/* ─── Dot Matrix Outer Gutter ─── */
+.dot-matrix-bg {
+  background-color: var(--arch-canvas);
+  background-image: radial-gradient(var(--arch-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ─── Double Dashed Section Band ─── */
+.arch-dashed-band {
+  height: 10px;
+  border-top: 1px dashed var(--arch-border);
+  border-bottom: 1px dashed var(--arch-border);
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    var(--arch-border) 6px,
+    var(--arch-border) 7px
+  );
+  opacity: 0.55;
 }
 
 /* ─── Glass Morphism Utilities ─── */
@@ -148,6 +223,14 @@
 
 .font-heading {
   font-family: var(--font-heading);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-hand {
+  font-family: var(--font-hand), cursive;
 }
 
 /* ─── Smooth Lenis ─── */
