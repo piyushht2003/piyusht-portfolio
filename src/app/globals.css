@@ -73,84 +73,102 @@
   }
 }
 
-/* ─── Architectural Theme Tokens (#FAFAF5 · #292D22 · #77834B · #EDF0E1 · #E2E3D6) ─── */
+/* ─── Architectural Theme Tokens (Pure White & Black Monochrome Canvas) ─── */
 :root,
 html.light {
-  --arch-canvas: #f3f4eb;
-  --arch-surface: #fafaf5;
-  --arch-surface-elevated: #edf0e1;
-  --arch-surface-hover: #e2e3d6;
-  --arch-border: rgba(41, 45, 34, 0.11);
-  --arch-border-strong: rgba(41, 45, 34, 0.22);
-  --arch-text: #292d22;
-  --arch-text-muted: #555949;
-  --arch-text-dim: #797d6c;
-  --arch-accent: #636e3d;
-  --arch-accent-strong: #77834b;
-  --arch-accent-soft: rgba(119, 131, 75, 0.15);
-  --arch-accent-border: rgba(119, 131, 75, 0.38);
-  --arch-sky: #4e6b62;
-  --arch-sky-soft: rgba(78, 107, 98, 0.13);
-  --arch-sky-border: rgba(78, 107, 98, 0.32);
-  --arch-teal: #636e3d;
-  --arch-teal-soft: rgba(119, 131, 75, 0.15);
-  --arch-teal-border: rgba(119, 131, 75, 0.38);
-  --arch-rose: #9a5f49;
-  --arch-rose-soft: rgba(154, 95, 73, 0.13);
-  --arch-rose-border: rgba(154, 95, 73, 0.32);
-  --arch-amber: #8f743b;
-  --arch-amber-soft: rgba(143, 116, 59, 0.14);
-  --arch-amber-border: rgba(143, 116, 59, 0.32);
-  --arch-violet: #686d54;
-  --arch-violet-soft: rgba(104, 109, 84, 0.13);
-  --arch-violet-border: rgba(104, 109, 84, 0.32);
-  --arch-dot: rgba(41, 45, 34, 0.13);
-  --arch-nav-bg: rgba(250, 250, 245, 0.86);
-  --arch-modal-bg: rgba(250, 250, 245, 0.98);
-  --hero-bg: #fafaf5;
-  --hero-glow: #edf0e1;
-  --hero-title: #292d22;
-  --hero-subtitle: #292d22;
-  --hero-muted: #555949;
+  --arch-canvas: #f7f7f7;
+  --arch-surface: #ffffff;
+  --arch-surface-elevated: #f5f5f5;
+  --arch-surface-hover: #ebebeb;
+  --arch-border: rgba(0, 0, 0, 0.085);
+  --arch-border-strong: rgba(0, 0, 0, 0.18);
+  --arch-text: #0a0a0a;
+  --arch-text-muted: #525252;
+  --arch-text-dim: #737373;
+  --arch-accent: #0a0a0a;
+  --arch-accent-strong: #404040;
+  --arch-accent-soft: #f5f5f5;
+  --arch-accent-border: rgba(0, 0, 0, 0.14);
+  --arch-sky: #0a0a0a;
+  --arch-sky-soft: #f5f5f5;
+  --arch-sky-border: rgba(0, 0, 0, 0.14);
+  --arch-teal: #0a0a0a;
+  --arch-teal-soft: #f5f5f5;
+  --arch-teal-border: rgba(0, 0, 0, 0.14);
+  --arch-rose: #0a0a0a;
+  --arch-rose-soft: #f5f5f5;
+  --arch-rose-border: rgba(0, 0, 0, 0.14);
+  --arch-amber: #525252;
+  --arch-amber-soft: #f5f5f5;
+  --arch-amber-border: rgba(0, 0, 0, 0.14);
+  --arch-violet: #0a0a0a;
+  --arch-violet-soft: #f5f5f5;
+  --arch-violet-border: rgba(0, 0, 0, 0.14);
+  --arch-dot: rgba(0, 0, 0, 0.12);
+  --arch-nav-bg: rgba(255, 255, 255, 0.86);
+  --arch-modal-bg: rgba(255, 255, 255, 0.98);
+  --hero-bg: #ffffff;
+  --hero-glow: #f5f5f5;
+  --hero-title: #0a0a0a;
+  --hero-subtitle: #0a0a0a;
+  --hero-muted: #525252;
+
+  /* Tailored Section Heading Gradients (Light) */
+  --grad-hero: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  --grad-about: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+  --grad-work: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  --grad-projects: linear-gradient(135deg, #e11d48 0%, #f97316 100%);
+  --grad-stack: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+  --grad-insights: linear-gradient(135deg, #65a30d 0%, #16a34a 100%);
+  --grad-contact: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
 }
 
 html.dark {
-  --arch-canvas: #1f221a;
-  --arch-surface: #292d22;
-  --arch-surface-elevated: #313629;
-  --arch-surface-hover: #3a4031;
-  --arch-border: rgba(237, 240, 225, 0.13);
-  --arch-border-strong: rgba(226, 227, 214, 0.28);
-  --arch-text: #fafaf5;
-  --arch-text-muted: #e2e3d6;
-  --arch-text-dim: #a9ad9c;
-  --arch-accent: #95a462;
-  --arch-accent-strong: #77834b;
-  --arch-accent-soft: rgba(119, 131, 75, 0.22);
-  --arch-accent-border: rgba(149, 164, 98, 0.42);
-  --arch-sky: #8eb0a5;
-  --arch-sky-soft: rgba(142, 176, 165, 0.16);
-  --arch-sky-border: rgba(142, 176, 165, 0.36);
-  --arch-teal: #95a462;
-  --arch-teal-soft: rgba(119, 131, 75, 0.22);
-  --arch-teal-border: rgba(149, 164, 98, 0.42);
-  --arch-rose: #cc8d75;
-  --arch-rose-soft: rgba(204, 141, 117, 0.16);
-  --arch-rose-border: rgba(204, 141, 117, 0.36);
-  --arch-amber: #ccad6b;
-  --arch-amber-soft: rgba(204, 173, 107, 0.16);
-  --arch-amber-border: rgba(204, 173, 107, 0.36);
-  --arch-violet: #aeb397;
-  --arch-violet-soft: rgba(174, 179, 151, 0.16);
-  --arch-violet-border: rgba(174, 179, 151, 0.36);
-  --arch-dot: rgba(226, 227, 214, 0.16);
-  --arch-nav-bg: rgba(41, 45, 34, 0.86);
-  --arch-modal-bg: rgba(41, 45, 34, 0.98);
-  --hero-bg: #292d22;
-  --hero-glow: #77834b;
-  --hero-title: #fafaf5;
-  --hero-subtitle: #fafaf5;
-  --hero-muted: #e2e3d6;
+  --arch-canvas: #050505;
+  --arch-surface: #0a0a0a;
+  --arch-surface-elevated: #141414;
+  --arch-surface-hover: #1d1d1d;
+  --arch-border: rgba(255, 255, 255, 0.1);
+  --arch-border-strong: rgba(255, 255, 255, 0.22);
+  --arch-text: #ffffff;
+  --arch-text-muted: #a3a3a3;
+  --arch-text-dim: #737373;
+  --arch-accent: #ffffff;
+  --arch-accent-strong: #a3a3a3;
+  --arch-accent-soft: rgba(255, 255, 255, 0.08);
+  --arch-accent-border: rgba(255, 255, 255, 0.18);
+  --arch-sky: #ffffff;
+  --arch-sky-soft: rgba(255, 255, 255, 0.08);
+  --arch-sky-border: rgba(255, 255, 255, 0.18);
+  --arch-teal: #ffffff;
+  --arch-teal-soft: rgba(255, 255, 255, 0.08);
+  --arch-teal-border: rgba(255, 255, 255, 0.18);
+  --arch-rose: #d4d4d4;
+  --arch-rose-soft: rgba(255, 255, 255, 0.08);
+  --arch-rose-border: rgba(255, 255, 255, 0.18);
+  --arch-amber: #a3a3a3;
+  --arch-amber-soft: rgba(255, 255, 255, 0.08);
+  --arch-amber-border: rgba(255, 255, 255, 0.18);
+  --arch-violet: #e5e5e5;
+  --arch-violet-soft: rgba(255, 255, 255, 0.08);
+  --arch-violet-border: rgba(255, 255, 255, 0.18);
+  --arch-dot: rgba(255, 255, 255, 0.13);
+  --arch-nav-bg: rgba(10, 10, 10, 0.84);
+  --arch-modal-bg: rgba(10, 10, 10, 0.96);
+  --hero-bg: #0a0a0a;
+  --hero-glow: #141414;
+  --hero-title: #ffffff;
+  --hero-subtitle: #ffffff;
+  --hero-muted: #a3a3a3;
+
+  /* Tailored Section Heading Gradients (Dark) */
+  --grad-hero: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+  --grad-about: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+  --grad-work: linear-gradient(135deg, #34d399 0%, #2dd4bf 100%);
+  --grad-projects: linear-gradient(135deg, #fb7185 0%, #fb923c 100%);
+  --grad-stack: linear-gradient(135deg, #fbbf24 0%, #fb923c 100%);
+  --grad-insights: linear-gradient(135deg, #a3e635 0%, #4ade80 100%);
+  --grad-contact: linear-gradient(135deg, #f472b6 0%, #a78bfa 100%);
 }
 
 /* ─── Global Styles ─── */
@@ -200,7 +218,7 @@ html.dark {
 
 /* ─── Selection ─── */
 ::selection {
-  background: rgba(119, 131, 75, 0.28);
+  background: rgba(119, 127, 140, 0.24);
   color: var(--arch-text);
 }
 
@@ -223,12 +241,8 @@ html.dark {
 /* ─── Dot Matrix Outer Gutter ─── */
 .dot-matrix-bg {
   background-color: var(--arch-canvas);
-  background-image:
-    radial-gradient(var(--arch-dot) 1px, transparent 1px),
-    radial-gradient(circle at 14% 18%, var(--arch-accent-soft), transparent 44%),
-    radial-gradient(circle at 86% 24%, rgba(237, 240, 225, 0.55), transparent 42%),
-    radial-gradient(circle at 80% 78%, var(--arch-accent-soft), transparent 44%);
-  background-size: 20px 20px, 100% 100%, 100% 100%, 100% 100%;
+  background-image: radial-gradient(var(--arch-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 /* ─── Double Dashed Section Band ─── */
@@ -266,6 +280,28 @@ html.dark {
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+.heading-grad-hero,
+.heading-grad-about,
+.heading-grad-work,
+.heading-grad-projects,
+.heading-grad-stack,
+.heading-grad-insights,
+.heading-grad-contact {
+  display: inline-block;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.heading-grad-hero { background-image: var(--grad-hero); }
+.heading-grad-about { background-image: var(--grad-about); }
+.heading-grad-work { background-image: var(--grad-work); }
+.heading-grad-projects { background-image: var(--grad-projects); }
+.heading-grad-stack { background-image: var(--grad-stack); }
+.heading-grad-insights { background-image: var(--grad-insights); }
+.heading-grad-contact { background-image: var(--grad-contact); }
 
 .font-heading {
   font-family: var(--font-heading);

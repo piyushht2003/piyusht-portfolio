@@ -2,6 +2,7 @@
 
 import { skills } from "@/lib/data";
 import MarginNote from "./MarginNote";
+import GradientWord from "./GradientWord";
 
 const ROW_ACCENTS = [
   "var(--arch-sky)",
@@ -48,9 +49,12 @@ export default function Skills() {
           style={{ color: "var(--arch-text)" }}
         >
           Technical{" "}
-          <span className="font-body not-italic font-bold uppercase tracking-tight">
+          <GradientWord
+            variant="stack"
+            className="font-body not-italic font-bold uppercase tracking-tight"
+          >
             Stack
-          </span>
+          </GradientWord>
         </h2>
       </div>
 

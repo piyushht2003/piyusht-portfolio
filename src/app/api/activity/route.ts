@@ -159,7 +159,7 @@ async function fetchGitHubActivity(): Promise<GitHubActivityData | null> {
 
 function buildLeetCodeCalendarDays(
   rawCalendar: string | Record<string, number> | null | undefined,
-  numDays = 180
+  numDays = 365
 ): GitHubDay[] {
   if (!rawCalendar) return [];
 

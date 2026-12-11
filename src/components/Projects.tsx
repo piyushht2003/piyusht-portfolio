@@ -4,6 +4,7 @@ import { useState } from "react";
 import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 import { projects, Project } from "@/lib/data";
 import MarginNote from "./MarginNote";
+import GradientWord from "./GradientWord";
 
 type FilterCategory = "all" | "frontend" | "fullstack";
 
@@ -85,9 +86,12 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
             style={{ color: "var(--arch-text)" }}
           >
             Selected{" "}
-            <span className="font-body not-italic font-bold uppercase tracking-tight">
+            <GradientWord
+              variant="projects"
+              className="font-body not-italic font-bold uppercase tracking-tight"
+            >
               Projects
-            </span>
+            </GradientWord>
           </h2>
         </div>
 

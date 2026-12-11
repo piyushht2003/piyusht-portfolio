@@ -11,13 +11,15 @@ const BAYER_4X4 = [
   [15, 7, 13, 5],
 ];
 
-const PIXEL_SIZE = 4;
+const PIXEL_SIZE = 5;
 
 interface Ripple {
   x: number;
   y: number;
   start: number;
 }
+
+type RGB = readonly [number, number, number];
 
 export default function HeroBanner() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -40,21 +42,19 @@ export default function HeroBanner() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    let width = 0;
-    let height = 0;
-    let cols = 0;
-    let rows = 0;
+    let cols = 1;
+    let rows = 1;
+    let imgData = ctx.createImageData(1, 1);
     let rafId = 0;
     let lastDraw = 0;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      width = Math.max(1, Math.floor(rect.width));
-      height = Math.max(1, Math.floor(rect.height));
-      canvas.width = width;
-      canvas.height = height;
-      cols = Math.ceil(width / PIXEL_SIZE);
-      rows = Math.ceil(height / PIXEL_SIZE);
+      cols = Math.max(1, Math.ceil(rect.width / PIXEL_SIZE));
+      rows = Math.max(1, Math.ceil(rect.height / PIXEL_SIZE));
+      canvas.width = cols;
+      canvas.height = rows;
+      imgData = ctx.createImageData(cols, rows);
     };
 
     resize();
@@ -64,22 +64,28 @@ export default function HeroBanner() {
     const drawFrame = (now: number) => {
       rafId = requestAnimationFrame(drawFrame);
 
-      // Cap ~30fps for crisp tactile feel & low CPU
-      if (!prefersReduced && now - lastDraw < 33) return;
+      if (!prefersReduced && now - lastDraw < 40) return;
       lastDraw = now;
 
       const t = prefersReduced ? 0 : now * 0.0008;
-
-      // Clear background using exact palette base
-      ctx.fillStyle = isLight ? "#FAFAF5" : "#292D22";
-      ctx.fillRect(0, 0, width, height);
-
       const px = pointerRef.current.x;
       const py = pointerRef.current.y;
       const pActive = pointerRef.current.active;
 
-      // Prune finished ripples (>1.8s)
       ripplesRef.current = ripplesRef.current.filter((r) => now - r.start < 1800);
+
+      // Clean White, Sunburst Yellow (#F9DF5B), and Sky/Ocean Blue (#2EB8EC -> #0369A1) palette
+      const bg: RGB = isLight ? [255, 255, 255] : [11, 20, 38];
+      const ridge1: RGB = isLight ? [3, 105, 161] : [255, 255, 255];
+      const ridge1Soft: RGB = isLight ? [14, 165, 233] : [46, 184, 236];
+      const ridge2: RGB = isLight ? [46, 184, 236] : [2, 132, 199];
+      const mist1: RGB = isLight ? [249, 223, 91] : [249, 223, 91];
+      const mist2: RGB = isLight ? [254, 240, 138] : [234, 179, 8];
+      const skySpark: RGB = isLight ? [46, 184, 236] : [255, 255, 255];
+      const skyGrain: RGB = isLight ? [254, 249, 212] : [22, 36, 66];
+
+      const data = imgData.data;
+      const aspect = cols / Math.max(rows, 1);
 
       for (let r = 0; r < rows; r++) {
         const ny = r / rows;
@@ -89,7 +95,6 @@ export default function HeroBanner() {
           const nx = c / cols;
           const threshold = (bayerRow[c & 3] + 0.5) / 16;
 
-          // Interactive cursor pull
           let cursorLift = 0;
           if (pActive) {
             const dx = nx - px;
@@ -98,18 +103,17 @@ export default function HeroBanner() {
             cursorLift = Math.exp(-distSq * 14) * 0.14;
           }
 
-          // Click ripple disturbance
           let rippleOffset = 0;
           for (const rip of ripplesRef.current) {
             const age = (now - rip.start) / 1000;
-            const dx = (nx - rip.x) * (width / Math.max(height, 1));
+            const dx = (nx - rip.x) * aspect;
             const dy = ny - rip.y;
             const dist = Math.sqrt(dx * dx + dy * dy);
             const ring = Math.exp(-Math.pow(dist - age * 1.15, 2) * 32);
-            rippleOffset += ring * Math.sin(dist * 24 - age * 10) * 0.055 * (1 - age / 1.8);
+            rippleOffset +=
+              ring * Math.sin(dist * 24 - age * 10) * 0.055 * (1 - age / 1.8);
           }
 
-          // Three layered harmonic terrain waves
           const wave1 =
             0.34 +
             0.09 * Math.sin(nx * 5.2 + t * 1.1) +
@@ -131,45 +135,48 @@ export default function HeroBanner() {
             cursorLift +
             rippleOffset * 1.4;
 
-          let color: string | null = null;
+          let rgb: RGB = bg;
 
           if (ny >= wave3) {
             const depth = (ny - wave3) / Math.max(0.05, 1 - wave3);
             if (depth + 0.2 > threshold) {
-              color = isLight ? "#292D22" : "#77834B";
+              rgb = ridge1;
             } else if (depth + 0.45 > threshold) {
-              color = isLight ? "#5E693A" : "#616C3D";
+              rgb = ridge1Soft;
             }
           } else if (ny >= wave2) {
             const band = (ny - wave2) / Math.max(0.05, wave3 - wave2);
             if (band * 0.85 + 0.15 > threshold) {
-              color = isLight ? "#77834B" : "#444C2E";
+              rgb = ridge2;
             }
           } else if (ny >= wave1) {
             const band = (ny - wave1) / Math.max(0.05, wave2 - wave1);
             if (band * 0.75 + 0.1 > threshold) {
-              color = isLight ? "#E2E3D6" : "#E2E3D6";
+              rgb = mist1;
             } else if (band * 0.9 > threshold) {
-              color = isLight ? "#EDF0E1" : "#77834B";
+              rgb = mist2;
             }
           } else {
-            const skyFade = (1 - ny / Math.max(wave1, 0.1)) * 0.22;
+            const skyFade = (1 - ny / Math.max(wave1, 0.1)) * 0.2;
             const spark =
               Math.sin(c * 12.9898 + r * 78.233 + Math.floor(t * 2)) * 43758.5453;
             const frac = spark - Math.floor(spark);
-            if (frac > 0.992) {
-              color = isLight ? "#77834B" : "#EDF0E1";
+            if (frac > 0.993) {
+              rgb = skySpark;
             } else if (skyFade > threshold) {
-              color = isLight ? "#EDF0E1" : "#313629";
+              rgb = skyGrain;
             }
           }
 
-          if (color) {
-            ctx.fillStyle = color;
-            ctx.fillRect(c * PIXEL_SIZE, r * PIXEL_SIZE, PIXEL_SIZE - 1, PIXEL_SIZE - 1);
-          }
+          const idx = (r * cols + c) * 4;
+          data[idx] = rgb[0];
+          data[idx + 1] = rgb[1];
+          data[idx + 2] = rgb[2];
+          data[idx + 3] = 255;
         }
       }
+
+      ctx.putImageData(imgData, 0, 0);
 
       if (prefersReduced) {
         cancelAnimationFrame(rafId);
@@ -214,6 +221,7 @@ export default function HeroBanner() {
       onClick={handleClick}
       aria-label="Interactive dithered pixel horizon artwork"
       className="w-full h-full block cursor-crosshair"
+      style={{ imageRendering: "pixelated" }}
     />
   );
 }

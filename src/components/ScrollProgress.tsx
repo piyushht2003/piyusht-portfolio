@@ -13,11 +13,11 @@ export default function ScrollProgress() {
 
   return (
     <motion.div
-      className="fixed top-0 right-0 left-0 z-[9999] h-[2.5px] origin-left"
+      className="fixed top-0 right-0 left-0 z-[9999] h-[2px] origin-left"
       style={{
         scaleX,
         background:
-          "linear-gradient(90deg, #292D22 0%, #77834B 60%, #E2E3D6 100%)",
+          "linear-gradient(90deg, #0A0A0A 0%, #737373 65%, #E5E5E5 100%)",
       }}
     />
   );

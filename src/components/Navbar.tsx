@@ -94,7 +94,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
             }}
           >
             <AvatarMark
-              size={28}
+              size={30}
               className="transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-105"
             />
             <span className="text-xs sm:text-[13px] font-medium tracking-tight whitespace-nowrap">
@@ -130,8 +130,8 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
                   style={{
                     color: isActive
                       ? isLight
-                        ? "#FAFAF5"
-                        : "#292D22"
+                        ? "#FFFFFF"
+                        : "#0A0A0A"
                       : mutedInk,
                   }}
                 >
@@ -140,7 +140,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
                       layoutId="activeNavPill"
                       className="absolute inset-0 rounded-full -z-10"
                       style={{
-                        backgroundColor: isLight ? "#292D22" : "#FAFAF5",
+                        backgroundColor: isLight ? "#0A0A0A" : "#FFFFFF",
                       }}
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />

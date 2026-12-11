@@ -16,6 +16,8 @@ import {
 } from "react-icons/fi";
 import { personalInfo, education } from "@/lib/data";
 import MarginNote from "./MarginNote";
+import GradientWord from "./GradientWord";
+import { useTheme } from "./ThemeProvider";
 
 const techMarquee = [
   "TypeScript",
@@ -33,6 +35,8 @@ const techMarquee = [
 
 export default function About() {
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const { theme } = useTheme();
+  const isLight = theme === "light";
 
   const handleCopyEmail = () => {
     navigator.clipboard?.writeText(personalInfo.email);
@@ -70,8 +74,19 @@ export default function About() {
           className="flex flex-wrap items-center gap-3 font-mono-tech text-[11px]"
           style={{ color: "var(--arch-text-muted)" }}
         >
-          <span className="inline-flex items-center gap-1.5">
-            <FiMapPin size={12} style={{ color: "var(--arch-sky)" }} />
+          <span
+            className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full"
+            style={{
+              backgroundColor: isLight
+                ? "rgba(217, 119, 6, 0.1)"
+                : "rgba(251, 191, 36, 0.14)",
+              border: isLight
+                ? "1px solid rgba(217, 119, 6, 0.25)"
+                : "1px solid rgba(251, 191, 36, 0.3)",
+              color: isLight ? "#D97706" : "#FBBF24",
+            }}
+          >
+            <FiMapPin size={11} />
             {personalInfo.location}
           </span>
           <span style={{ color: "var(--arch-text-dim)" }}>•</span>
@@ -89,7 +104,8 @@ export default function About() {
             className="font-heading italic text-3xl sm:text-4xl leading-tight"
             style={{ color: "var(--arch-text)" }}
           >
-            Hey, I&apos;m Piyush
+            Hey, I&apos;m{" "}
+            <GradientWord variant="about">Piyush</GradientWord>
           </h2>
           <span
             className="font-mono-tech text-[10px] uppercase tracking-[0.16em] px-2.5 py-1 rounded-full"
@@ -221,9 +237,13 @@ export default function About() {
             <span
               className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
               style={{
-                backgroundColor: "var(--arch-surface-elevated)",
-                border: "1px solid var(--arch-border)",
-                color: "var(--arch-text)",
+                backgroundColor: isLight
+                  ? "rgba(110, 64, 201, 0.1)"
+                  : "rgba(167, 139, 250, 0.16)",
+                border: isLight
+                  ? "1px solid rgba(110, 64, 201, 0.25)"
+                  : "1px solid rgba(167, 139, 250, 0.34)",
+                color: isLight ? "#6E40C9" : "#A78BFA",
               }}
             >
               <FiGithub size={16} />
@@ -265,9 +285,13 @@ export default function About() {
             <span
               className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
               style={{
-                backgroundColor: "var(--arch-sky-soft)",
-                border: "1px solid var(--arch-sky-border)",
-                color: "var(--arch-sky)",
+                backgroundColor: isLight
+                  ? "rgba(10, 102, 194, 0.1)"
+                  : "rgba(56, 189, 248, 0.16)",
+                border: isLight
+                  ? "1px solid rgba(10, 102, 194, 0.25)"
+                  : "1px solid rgba(56, 189, 248, 0.34)",
+                color: isLight ? "#0A66C2" : "#38BDF8",
               }}
             >
               <FiLinkedin size={16} />
@@ -306,9 +330,13 @@ export default function About() {
             <span
               className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
               style={{
-                backgroundColor: "var(--arch-rose-soft)",
-                border: "1px solid var(--arch-rose-border)",
-                color: "var(--arch-rose)",
+                backgroundColor: isLight
+                  ? "rgba(234, 67, 53, 0.1)"
+                  : "rgba(251, 113, 133, 0.16)",
+                border: isLight
+                  ? "1px solid rgba(234, 67, 53, 0.25)"
+                  : "1px solid rgba(251, 113, 133, 0.34)",
+                color: isLight ? "#EA4335" : "#FB7185",
               }}
             >
               <FiMail size={16} />
@@ -355,9 +383,13 @@ export default function About() {
             <span
               className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
               style={{
-                backgroundColor: "var(--arch-teal-soft)",
-                border: "1px solid var(--arch-teal-border)",
-                color: "var(--arch-teal)",
+                backgroundColor: isLight
+                  ? "rgba(5, 150, 105, 0.1)"
+                  : "rgba(52, 211, 153, 0.16)",
+                border: isLight
+                  ? "1px solid rgba(5, 150, 105, 0.25)"
+                  : "1px solid rgba(52, 211, 153, 0.34)",
+                color: isLight ? "#059669" : "#34D399",
               }}
             >
               <FiPhone size={15} />

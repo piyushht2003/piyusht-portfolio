@@ -6,6 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { experience } from "@/lib/data";
 import MarginNote from "./MarginNote";
+import GradientWord from "./GradientWord";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -76,9 +77,12 @@ export default function Experience() {
           style={{ color: "var(--arch-text)" }}
         >
           Work{" "}
-          <span className="font-body not-italic font-bold uppercase tracking-tight">
+          <GradientWord
+            variant="work"
+            className="font-body not-italic font-bold uppercase tracking-tight"
+          >
             Experience
-          </span>
+          </GradientWord>
         </h2>
       </div>
 

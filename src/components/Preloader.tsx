@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { useTheme } from "./ThemeProvider";
 import AvatarMark from "./AvatarMark";
+import GradientWord from "./GradientWord";
 
 interface PreloaderProps {
   onComplete: () => void;
@@ -12,71 +12,61 @@ interface PreloaderProps {
 export default function Preloader({ onComplete }: PreloaderProps) {
   const [count, setCount] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
-  const { theme } = useTheme();
-  const isLight = theme === "light";
+  const onCompleteRef = useRef(onComplete);
 
   useEffect(() => {
-    const duration = 950;
-    const steps = 100;
-    const interval = duration / steps;
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
+
+  useEffect(() => {
     let current = 0;
     let pauseTimeout: ReturnType<typeof setTimeout> | undefined;
     let exitFallback: ReturnType<typeof setTimeout> | undefined;
 
     const timer = setInterval(() => {
-      current += 2;
-      if (current >= steps) {
-        current = steps;
-        setCount(current);
+      current += 4;
+      if (current >= 100) {
+        setCount(100);
         clearInterval(timer);
         pauseTimeout = setTimeout(() => {
           setIsVisible(false);
-          exitFallback = setTimeout(onComplete, 550);
-        }, 180);
+          exitFallback = setTimeout(() => onCompleteRef.current(), 380);
+        }, 140);
       } else {
         setCount(current);
       }
-    }, interval * 2);
+    }, 30);
 
     return () => {
       clearInterval(timer);
       if (pauseTimeout) clearTimeout(pauseTimeout);
       if (exitFallback) clearTimeout(exitFallback);
     };
-  }, [onComplete]);
-
-  const handleExitComplete = useCallback(() => {
-    onComplete();
-  }, [onComplete]);
+  }, []);
 
   return (
-    <AnimatePresence onExitComplete={handleExitComplete}>
+    <AnimatePresence onExitComplete={() => onCompleteRef.current()}>
       {isVisible && (
         <motion.div
           key="preloader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, y: -12 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="dot-matrix-bg fixed inset-0 z-[99999] flex items-center justify-center px-4 overflow-hidden"
         >
-          {/* Centered Architectural Loading Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          <div
             className="w-full max-w-[440px] rounded-2xl overflow-hidden shadow-xl"
             style={{
               backgroundColor: "var(--arch-surface)",
               border: "1px solid var(--arch-border-strong)",
             }}
           >
-            {/* Top Palette Gradient Accent Strip */}
+            {/* Minimal Monochrome Top Strip */}
             <div
-              className="h-1.5 w-full"
+              className="h-1 w-full"
               style={{
                 background:
-                  "linear-gradient(90deg, #292D22 0%, #77834B 45%, #EDF0E1 78%, #E2E3D6 100%)",
+                  "linear-gradient(90deg, #0A0A0A 0%, #737373 55%, #E5E5E5 100%)",
               }}
             />
 
@@ -103,7 +93,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
 
               <span
                 className="font-mono-tech text-xs font-medium tabular-nums"
-                style={{ color: "var(--arch-accent)" }}
+                style={{ color: "var(--arch-text)" }}
               >
                 {String(count).padStart(3, "0")}%
               </span>
@@ -113,7 +103,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
             <div className="px-6 py-7">
               <div
                 className="font-mono-tech text-[10px] uppercase tracking-[0.16em] mb-2"
-                style={{ color: "var(--arch-accent)" }}
+                style={{ color: "var(--arch-text-muted)" }}
               >
                 HEY, I&apos;M PIYUSH. WELCOME IN!
               </div>
@@ -122,9 +112,12 @@ export default function Preloader({ onComplete }: PreloaderProps) {
                 style={{ color: "var(--arch-text)" }}
               >
                 Warming up the{" "}
-                <span className="font-body not-italic font-bold tracking-tight">
+                <GradientWord
+                  variant="hero"
+                  className="font-body not-italic font-bold tracking-tight"
+                >
                   canvas...
-                </span>
+                </GradientWord>
               </p>
             </div>
 
@@ -138,18 +131,14 @@ export default function Preloader({ onComplete }: PreloaderProps) {
             >
               <div
                 className="relative flex-1 h-1.5 rounded-full overflow-hidden"
-                style={{
-                  backgroundColor: isLight
-                    ? "rgba(20, 16, 38, 0.08)"
-                    : "rgba(255, 255, 255, 0.08)",
-                }}
+                style={{ backgroundColor: "var(--arch-border)" }}
               >
-                <motion.div
-                  className="absolute top-0 left-0 h-full rounded-full"
-                  style={{ backgroundColor: "var(--arch-accent)" }}
-                  initial={{ width: "0%" }}
-                  animate={{ width: `${count}%` }}
-                  transition={{ duration: 0.08, ease: "linear" }}
+                <div
+                  className="absolute top-0 left-0 h-full rounded-full transition-[width] duration-75"
+                  style={{
+                    width: `${count}%`,
+                    backgroundColor: "var(--arch-text)",
+                  }}
                 />
               </div>
 
@@ -160,7 +149,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
                 Portfolio
               </span>
             </div>
-          </motion.div>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

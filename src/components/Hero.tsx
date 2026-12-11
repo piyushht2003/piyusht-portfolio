@@ -6,6 +6,7 @@ import { personalInfo } from "@/lib/data";
 import { useTheme } from "./ThemeProvider";
 import HeroBanner from "./HeroBanner";
 import MarginNote from "./MarginNote";
+import GradientWord from "./GradientWord";
 
 export default function Hero({ onOpenCommand }: { onOpenCommand?: () => void }) {
   const { theme } = useTheme();
@@ -70,12 +71,12 @@ export default function Hero({ onOpenCommand }: { onOpenCommand?: () => void }) 
             viewBox="0 0 18 18"
             fill="none"
             className="-ml-2 -mb-0.5"
-            style={{ color: "var(--arch-accent)" }}
+            style={{ color: isLight ? "#0A0A0A" : "#FFFFFF" }}
           >
             <path
               d="M2.5 2L7.2 15.2L9.4 9.6L15 7.4L2.5 2Z"
               fill="currentColor"
-              stroke="#ffffff"
+              stroke={isLight ? "#FFFFFF" : "#0A0A0A"}
               strokeWidth="1.2"
               strokeLinejoin="round"
             />
@@ -83,34 +84,46 @@ export default function Hero({ onOpenCommand }: { onOpenCommand?: () => void }) 
           <span
             className="ml-2 px-2.5 py-0.5 rounded-full text-[11px] font-medium shadow-sm"
             style={{
-              backgroundColor: "#77834B",
-              color: "#FAFAF5",
+              backgroundColor: isLight ? "#0A0A0A" : "#FFFFFF",
+              color: isLight ? "#FFFFFF" : "#0A0A0A",
             }}
           >
             Piyush
           </span>
         </div>
-        {/* Name + Location + Availability Meta */}
+        {/* Greeting Row: Eyebrow + ✌️ followed by Availability & Location */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <h1
-            className="font-heading italic text-2xl sm:text-3xl tracking-tight"
-            style={{ color: "var(--arch-text)" }}
-          >
-            {personalInfo.name}
-          </h1>
+          <div className="inline-flex items-center gap-2.5">
+            <span
+              className="font-mono-tech text-sm sm:text-[15px] font-semibold uppercase tracking-[0.12em]"
+              style={{ color: "var(--arch-text)" }}
+            >
+              HEY, I&apos;M PIYUSH. WELCOME IN!
+            </span>
+            <span
+              aria-hidden="true"
+              className="inline-block text-xl sm:text-2xl leading-none shrink-0"
+            >
+              ✌️
+            </span>
+          </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <div
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono-tech text-[11px]"
               style={{
-                backgroundColor: "var(--arch-accent-soft)",
-                border: "1px solid var(--arch-accent-border)",
-                color: "var(--arch-accent)",
+                backgroundColor: isLight
+                  ? "rgba(5, 150, 105, 0.1)"
+                  : "rgba(52, 211, 153, 0.14)",
+                border: isLight
+                  ? "1px solid rgba(5, 150, 105, 0.25)"
+                  : "1px solid rgba(52, 211, 153, 0.32)",
+                color: isLight ? "#059669" : "#34D399",
               }}
             >
               <span
                 className="w-1.5 h-1.5 rounded-full animate-pulse"
-                style={{ backgroundColor: "#77834B" }}
+                style={{ backgroundColor: isLight ? "#059669" : "#34D399" }}
               />
               <span>Open to opportunities</span>
             </div>
@@ -118,50 +131,34 @@ export default function Hero({ onOpenCommand }: { onOpenCommand?: () => void }) 
             <div
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono-tech text-[11px]"
               style={{
-                backgroundColor: "var(--arch-surface-elevated)",
-                border: "1px solid var(--arch-border)",
-                color: "var(--arch-text-muted)",
+                backgroundColor: isLight
+                  ? "rgba(217, 119, 6, 0.1)"
+                  : "rgba(251, 191, 36, 0.14)",
+                border: isLight
+                  ? "1px solid rgba(217, 119, 6, 0.25)"
+                  : "1px solid rgba(251, 191, 36, 0.3)",
+                color: isLight ? "#D97706" : "#FBBF24",
               }}
             >
-              <FiMapPin size={11} style={{ color: "var(--arch-accent)" }} />
+              <FiMapPin size={11} />
               <span>{personalInfo.location}, India</span>
             </div>
           </div>
         </div>
 
-        {/* Eyebrow */}
-        <div className="inline-flex items-center gap-2 mb-3">
-          <span
-            className="font-mono-tech text-[11px] uppercase tracking-[0.16em]"
-            style={{ color: "var(--arch-accent)" }}
-          >
-            HEY, I&apos;M PIYUSH. WELCOME IN!
-          </span>
-          <span
-            aria-hidden="true"
-            className="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs"
-            style={{
-              backgroundColor: isLight ? "#EDF0E1" : "#3A4031",
-              border: "1px solid var(--arch-border-strong)",
-            }}
-          >
-            ✌️
-          </span>
-        </div>
-
         {/* Friendly Headline */}
-        <h2
-          className="font-body font-bold text-2xl sm:text-4xl tracking-tight leading-[1.16] mb-3.5"
+        <h1
+          className="font-body font-bold text-2xl sm:text-4xl tracking-tight leading-[1.22] mb-3.5"
           style={{ color: "var(--arch-text)" }}
         >
           I make things for the web, and I love making them{" "}
-          <span
+          <GradientWord
+            variant="hero"
             className="font-heading italic font-semibold"
-            style={{ color: "var(--arch-accent)" }}
           >
             feel right.
-          </span>
-        </h2>
+          </GradientWord>
+        </h1>
 
         {/* Conversational Bio Line */}
         <p
@@ -185,8 +182,8 @@ export default function Hero({ onOpenCommand }: { onOpenCommand?: () => void }) 
             }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-transform duration-150 hover:-translate-y-0.5"
             style={{
-              backgroundColor: isLight ? "#292D22" : "#FAFAF5",
-              color: isLight ? "#FAFAF5" : "#292D22",
+              backgroundColor: isLight ? "#0A0A0A" : "#FFFFFF",
+              color: isLight ? "#FFFFFF" : "#0A0A0A",
             }}
           >
             <FiMail size={13} />

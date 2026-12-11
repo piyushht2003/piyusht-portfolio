@@ -9,13 +9,14 @@ import type {
 } from "@/app/api/activity/route";
 import MarginNote from "./MarginNote";
 import { useTheme } from "./ThemeProvider";
+import GradientWord from "./GradientWord";
 
 const GITHUB_USERNAME = "piyushht2003";
 const LEETCODE_USERNAME = "pxvush";
 const GITHUB_PROFILE_URL = `https://github.com/${GITHUB_USERNAME}`;
 const LEETCODE_PROFILE_URL = `https://leetcode.com/u/${LEETCODE_USERNAME}/`;
 
-const WEEKS_TO_DISPLAY = 24;
+const WEEKS_TO_DISPLAY = 53;
 
 function formatShortDate(isoDate: string): string {
   const date = new Date(`${isoDate}T00:00:00`);
@@ -99,12 +100,8 @@ function DotHeatmap({
   const getDotStyle = (level: 0 | 1 | 2 | 3 | 4) => {
     if (level === 0) {
       return {
-        backgroundColor: isLight
-          ? "rgba(237, 240, 225, 0.9)"
-          : "rgba(226, 227, 214, 0.08)",
-        border: `1px solid ${
-          isLight ? "#E2E3D6" : "rgba(226, 227, 214, 0.14)"
-        }`,
+        backgroundColor: isLight ? "#F5F5F5" : "#141414",
+        border: `1px solid ${isLight ? "#E5E5E5" : "rgba(255, 255, 255, 0.1)"}`,
       };
     }
 
@@ -114,30 +111,30 @@ function DotHeatmap({
     > = {
       emerald: {
         light: {
-          1: "rgba(119, 131, 75, 0.3)",
-          2: "rgba(119, 131, 75, 0.58)",
-          3: "#77834B",
-          4: "#292D22",
+          1: "#9BE9A8",
+          2: "#40C463",
+          3: "#30A14E",
+          4: "#216E39",
         },
         dark: {
-          1: "rgba(119, 131, 75, 0.3)",
-          2: "rgba(119, 131, 75, 0.56)",
-          3: "#77834B",
-          4: "#EDF0E1",
+          1: "#0E4429",
+          2: "#006D32",
+          3: "#26A641",
+          4: "#39D353",
         },
       },
       amber: {
         light: {
-          1: "rgba(143, 116, 59, 0.28)",
-          2: "rgba(143, 116, 59, 0.52)",
-          3: "#8F743B",
-          4: "#5E4C24",
+          1: "#FDE68A",
+          2: "#FBBF24",
+          3: "#F59E0B",
+          4: "#D97706",
         },
         dark: {
-          1: "rgba(204, 173, 107, 0.25)",
-          2: "rgba(204, 173, 107, 0.48)",
-          3: "#CCAD6B",
-          4: "#FAFAF5",
+          1: "#451A03",
+          2: "#92400E",
+          3: "#D97706",
+          4: "#FBBF24",
         },
       },
     };
@@ -161,7 +158,7 @@ function DotHeatmap({
       }}
     >
       {/* Month Labels */}
-      <div className="relative h-4 mb-1.5 min-w-[290px]">
+      <div className="relative h-4 mb-1.5 min-w-[580px] sm:min-w-0">
         {monthLabels.map((m) => (
           <span
             key={`${m.col}-${m.label}`}
@@ -178,14 +175,14 @@ function DotHeatmap({
 
       {/* Dot Matrix */}
       <div
-        className="grid gap-[4px] min-w-[290px]"
+        className="grid gap-[3px] min-w-[580px] sm:min-w-0"
         style={{
           gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
         }}
         onMouseLeave={() => setHoveredDay(null)}
       >
         {weeks.map((week, wIdx) => (
-          <div key={wIdx} className="flex flex-col gap-[4px]">
+          <div key={wIdx} className="flex flex-col gap-[3px]">
             {week.map((day, dIdx) =>
               day.date ? (
                 <button
@@ -196,13 +193,13 @@ function DotHeatmap({
                   aria-label={`${day.count} ${
                     day.count === 1 ? unitSingular : unitPlural
                   } on ${day.date}`}
-                  className="w-2.5 h-2.5 rounded-full transition-transform duration-150 hover:scale-125 cursor-default mx-auto"
+                  className="w-[10px] h-[10px] rounded-[2.5px] transition-transform duration-150 hover:scale-125 cursor-default mx-auto"
                   style={getDotStyle(day.level)}
                 />
               ) : (
                 <span
                   key={`pad-${wIdx}-${dIdx}`}
-                  className="w-2.5 h-2.5 opacity-0 mx-auto"
+                  className="w-[10px] h-[10px] opacity-0 mx-auto"
                 />
               )
             )}
@@ -223,7 +220,9 @@ function DotHeatmap({
             ? `${hoveredDay.count} ${
                 hoveredDay.count === 1 ? unitSingular : unitPlural
               } · ${formatShortDate(hoveredDay.date)}`
-            : `Last ${weeks.length} weeks · hover a dot`}
+            : weeks.length >= 52
+              ? "Full year · hover a dot"
+              : `Last ${weeks.length} weeks · hover a dot`}
         </span>
 
         <div className="flex items-center gap-1 shrink-0">
@@ -290,9 +289,9 @@ export default function BeyondTheCode() {
   }, []);
 
   const difficultyAccent: Record<"Easy" | "Medium" | "Hard", string> = {
-    Easy: "var(--arch-teal)",
-    Medium: "var(--arch-amber)",
-    Hard: "var(--arch-rose)",
+    Easy: isLight ? "#059669" : "#34D399",
+    Medium: isLight ? "#D97706" : "#FBBF24",
+    Hard: isLight ? "#E11D48" : "#FB7185",
   };
 
   return (
@@ -331,19 +330,16 @@ export default function BeyondTheCode() {
         className="px-6 sm:px-8 py-8"
         style={{ borderBottom: "1px solid var(--arch-border)" }}
       >
-        <h2
-          className="font-heading italic text-3xl sm:text-4xl leading-tight"
-          style={{ color: "var(--arch-text)" }}
-        >
-          Insights
+        <h2 className="font-heading italic text-3xl sm:text-4xl leading-tight">
+          <GradientWord variant="insights">Insights</GradientWord>
         </h2>
       </div>
 
-      {/* Two Side-by-Side Hairline Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2">
-        {/* ─── Left Panel: GitHub Activity ─── */}
+      {/* Full-Width Stacked Activity Panels (Full-Year Calendar View) */}
+      <div className="flex flex-col">
+        {/* ─── Top Panel: GitHub Activity ─── */}
         <div
-          className="p-6 flex flex-col justify-between border-b md:border-b-0 md:border-r"
+          className="p-6 flex flex-col justify-between border-b"
           style={{ borderColor: "var(--arch-border)" }}
         >
           <div>
@@ -353,9 +349,13 @@ export default function BeyondTheCode() {
                 <span
                   className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                   style={{
-                    backgroundColor: "var(--arch-accent-soft)",
-                    border: "1px solid var(--arch-accent-border)",
-                    color: "var(--arch-accent)",
+                    backgroundColor: isLight
+                      ? "rgba(110, 64, 201, 0.1)"
+                      : "rgba(167, 139, 250, 0.16)",
+                    border: isLight
+                      ? "1px solid rgba(110, 64, 201, 0.25)"
+                      : "1px solid rgba(167, 139, 250, 0.34)",
+                    color: isLight ? "#6E40C9" : "#A78BFA",
                   }}
                 >
                   <FiGithub size={15} />
@@ -462,7 +462,7 @@ export default function BeyondTheCode() {
                     </div>
                     <div
                       className="font-heading italic text-xl"
-                      style={{ color: "var(--arch-accent)" }}
+                      style={{ color: isLight ? "#16A34A" : "#4ADE80" }}
                     >
                       {Math.max(...github.days.map((d) => d.count), 0)}
                     </div>
@@ -511,9 +511,13 @@ export default function BeyondTheCode() {
                 <span
                   className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                   style={{
-                    backgroundColor: "var(--arch-amber-soft)",
-                    border: "1px solid var(--arch-amber-border)",
-                    color: "var(--arch-amber)",
+                    backgroundColor: isLight
+                      ? "rgba(217, 119, 6, 0.1)"
+                      : "rgba(251, 191, 36, 0.16)",
+                    border: isLight
+                      ? "1px solid rgba(217, 119, 6, 0.25)"
+                      : "1px solid rgba(251, 191, 36, 0.34)",
+                    color: isLight ? "#D97706" : "#FBBF24",
                   }}
                 >
                   <FiCode size={15} />
@@ -611,66 +615,68 @@ export default function BeyondTheCode() {
 
                 {/* Difficulty Breakdown Card */}
                 <div
-                  className="p-3.5 rounded-xl flex flex-col gap-2.5"
+                  className="p-3.5 rounded-xl flex flex-col gap-3"
                   style={{
                     backgroundColor: "var(--arch-surface-elevated)",
                     border: "1px solid var(--arch-border)",
                   }}
                 >
-                  {leetcode.breakdown.map((row) => {
-                    const pct =
-                      row.total && row.total > 0
-                        ? Math.min(100, Math.max(2, (row.solved / row.total) * 100))
-                        : 0;
-                    const color = difficultyAccent[row.difficulty];
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    {leetcode.breakdown.map((row) => {
+                      const pct =
+                        row.total && row.total > 0
+                          ? Math.min(100, Math.max(2, (row.solved / row.total) * 100))
+                          : 0;
+                      const color = difficultyAccent[row.difficulty];
 
-                    return (
-                      <div key={row.difficulty}>
-                        <div className="flex items-center justify-between text-xs mb-1">
-                          <span
-                            className="inline-flex items-center gap-2 font-medium"
-                            style={{ color: "var(--arch-text)" }}
-                          >
+                      return (
+                        <div key={row.difficulty}>
+                          <div className="flex items-center justify-between text-xs mb-1.5">
                             <span
-                              className="w-2 h-2 rounded-full"
-                              style={{ backgroundColor: color }}
-                            />
-                            {row.difficulty}
-                          </span>
-                          <span
-                            className="font-mono-tech text-[11px]"
-                            style={{ color: "var(--arch-text-muted)" }}
-                          >
-                            <strong style={{ color: "var(--arch-text)" }}>
-                              {row.solved}
-                            </strong>
-                            {row.total ? ` / ${row.total}` : ""}
-                          </span>
-                        </div>
-                        <div
-                          className="w-full h-1.5 rounded-full overflow-hidden"
-                          style={{
-                            backgroundColor: isLight
-                              ? "rgba(20, 16, 38, 0.08)"
-                              : "rgba(255, 255, 255, 0.08)",
-                          }}
-                        >
+                              className="inline-flex items-center gap-2 font-medium"
+                              style={{ color }}
+                            >
+                              <span
+                                className="w-2 h-2 rounded-full"
+                                style={{ backgroundColor: color }}
+                              />
+                              {row.difficulty}
+                            </span>
+                            <span
+                              className="font-mono-tech text-[11px]"
+                              style={{ color: "var(--arch-text-muted)" }}
+                            >
+                              <strong style={{ color: "var(--arch-text)" }}>
+                                {row.solved}
+                              </strong>
+                              {row.total ? ` / ${row.total}` : ""}
+                            </span>
+                          </div>
                           <div
-                            className="h-full rounded-full transition-all duration-700"
+                            className="w-full h-1.5 rounded-full overflow-hidden"
                             style={{
-                              width: row.solved > 0 ? `${pct}%` : "0%",
-                              backgroundColor: color,
+                              backgroundColor: isLight
+                                ? "rgba(20, 16, 38, 0.08)"
+                                : "rgba(255, 255, 255, 0.08)",
                             }}
-                          />
+                          >
+                            <div
+                              className="h-full rounded-full transition-all duration-700"
+                              style={{
+                                width: row.solved > 0 ? `${pct}%` : "0%",
+                                backgroundColor: color,
+                              }}
+                            />
+                          </div>
                         </div>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
+                  </div>
 
                   {(leetcode.acceptanceRate !== null ||
                     leetcode.contestRating !== null) && (
                     <div
-                      className="pt-2.5 mt-0.5 flex flex-wrap items-center justify-between gap-3"
+                      className="pt-2.5 flex flex-wrap items-center justify-between gap-3"
                       style={{ borderTop: "1px dashed var(--arch-border)" }}
                     >
                       {leetcode.acceptanceRate !== null && (
@@ -678,7 +684,7 @@ export default function BeyondTheCode() {
                           <span style={{ color: "var(--arch-text-dim)" }}>
                             Acceptance{" "}
                           </span>
-                          <span style={{ color: "var(--arch-text)" }}>
+                          <span style={{ color: isLight ? "#059669" : "#34D399" }}>
                             {leetcode.acceptanceRate}%
                           </span>
                         </div>
@@ -688,7 +694,7 @@ export default function BeyondTheCode() {
                           <span style={{ color: "var(--arch-text-dim)" }}>
                             Contest{" "}
                           </span>
-                          <span style={{ color: "var(--arch-accent)" }}>
+                          <span style={{ color: isLight ? "#D97706" : "#FBBF24" }}>
                             {leetcode.contestRating}
                           </span>
                           {leetcode.attendedContests ? (

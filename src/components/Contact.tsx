@@ -1,12 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { FiArrowUp, FiArrowUpRight, FiCheck, FiCopy, FiMail } from "react-icons/fi";
+import {
+  FiArrowUp,
+  FiArrowUpRight,
+  FiCheck,
+  FiCopy,
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+  FiMapPin,
+  FiPhone,
+} from "react-icons/fi";
 import { personalInfo } from "@/lib/data";
 import MarginNote from "./MarginNote";
+import GradientWord from "./GradientWord";
+import { useTheme } from "./ThemeProvider";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
+  const { theme } = useTheme();
+  const isLight = theme === "light";
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(personalInfo.email);
@@ -34,10 +48,21 @@ export default function Contact() {
           06 · Say hello
         </span>
         <span
-          className="inline-flex items-center gap-2 font-mono-tech text-[11px]"
-          style={{ color: "var(--arch-text-muted)" }}
+          className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full font-mono-tech text-[11px]"
+          style={{
+            backgroundColor: isLight
+              ? "rgba(5, 150, 105, 0.1)"
+              : "rgba(52, 211, 153, 0.14)",
+            border: isLight
+              ? "1px solid rgba(5, 150, 105, 0.25)"
+              : "1px solid rgba(52, 211, 153, 0.32)",
+            color: isLight ? "#059669" : "#34D399",
+          }}
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span
+            className="w-1.5 h-1.5 rounded-full animate-pulse"
+            style={{ backgroundColor: isLight ? "#059669" : "#34D399" }}
+          />
           Open to opportunities
         </span>
       </div>
@@ -52,9 +77,12 @@ export default function Contact() {
           style={{ color: "var(--arch-text)" }}
         >
           Let&apos;s{" "}
-          <span className="font-body not-italic font-bold tracking-tight">
+          <GradientWord
+            variant="contact"
+            className="font-body not-italic font-bold tracking-tight"
+          >
             chat!
-          </span>
+          </GradientWord>
         </h2>
 
         <p
@@ -75,10 +103,23 @@ export default function Contact() {
         >
           <a
             href={`mailto:${personalInfo.email}`}
-            className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-mono-tech transition-colors hover:bg-[var(--arch-accent-soft)] break-all"
+            className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-mono-tech transition-colors hover:bg-[var(--arch-accent-soft)] break-all"
             style={{ color: "var(--arch-text)" }}
           >
-            <FiMail size={14} style={{ color: "var(--arch-rose)" }} />
+            <span
+              className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+              style={{
+                backgroundColor: isLight
+                  ? "rgba(234, 67, 53, 0.1)"
+                  : "rgba(251, 113, 133, 0.16)",
+                border: isLight
+                  ? "1px solid rgba(234, 67, 53, 0.25)"
+                  : "1px solid rgba(251, 113, 133, 0.34)",
+                color: isLight ? "#EA4335" : "#FB7185",
+              }}
+            >
+              <FiMail size={14} />
+            </span>
             {personalInfo.email}
             <FiArrowUpRight size={14} style={{ color: "var(--arch-text-dim)" }} />
           </a>
@@ -107,13 +148,31 @@ export default function Contact() {
         >
           <a
             href={`tel:${personalInfo.phone.replace(/\s+/g, "")}`}
-            className="hover:underline"
+            className="inline-flex items-center gap-1.5 hover:underline"
             style={{ color: "var(--arch-text-muted)" }}
           >
+            <FiPhone
+              size={12}
+              style={{ color: isLight ? "#059669" : "#34D399" }}
+            />
             {personalInfo.phone}
           </a>
           <span>/</span>
-          <span>{personalInfo.location}</span>
+          <span
+            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full"
+            style={{
+              backgroundColor: isLight
+                ? "rgba(217, 119, 6, 0.1)"
+                : "rgba(251, 191, 36, 0.14)",
+              border: isLight
+                ? "1px solid rgba(217, 119, 6, 0.25)"
+                : "1px solid rgba(251, 191, 36, 0.3)",
+              color: isLight ? "#D97706" : "#FBBF24",
+            }}
+          >
+            <FiMapPin size={11} />
+            {personalInfo.location}
+          </span>
         </div>
       </div>
 
@@ -127,19 +186,49 @@ export default function Contact() {
           {personalInfo.firstName}
         </div>
 
-        <div className="flex items-center gap-5">
-          {personalInfo.socials.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono-tech text-[11px] uppercase tracking-[0.12em] transition-colors hover:underline"
-              style={{ color: "var(--arch-text-muted)" }}
-            >
-              {social.label}
-            </a>
-          ))}
+        <div className="flex items-center gap-4">
+          {personalInfo.socials.map((social) => {
+            const iconMap = {
+              github: {
+                icon: <FiGithub size={12} />,
+                color: isLight ? "#6E40C9" : "#A78BFA",
+                bg: isLight ? "rgba(110, 64, 201, 0.1)" : "rgba(167, 139, 250, 0.16)",
+              },
+              linkedin: {
+                icon: <FiLinkedin size={12} />,
+                color: isLight ? "#0A66C2" : "#38BDF8",
+                bg: isLight ? "rgba(10, 102, 194, 0.1)" : "rgba(56, 189, 248, 0.16)",
+              },
+              email: {
+                icon: <FiMail size={12} />,
+                color: isLight ? "#EA4335" : "#FB7185",
+                bg: isLight ? "rgba(234, 67, 53, 0.1)" : "rgba(251, 113, 133, 0.16)",
+              },
+              twitter: {
+                icon: <FiArrowUpRight size={12} />,
+                color: "var(--arch-text)",
+                bg: "var(--arch-surface-elevated)",
+              },
+            } as const;
+            const cfg = iconMap[social.icon];
+
+            return (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono-tech text-[11px] uppercase tracking-[0.08em] transition-colors hover:opacity-85"
+                style={{
+                  backgroundColor: cfg.bg,
+                  color: "var(--arch-text)",
+                }}
+              >
+                <span style={{ color: cfg.color }}>{cfg.icon}</span>
+                {social.label}
+              </a>
+            );
+          })}
 
           <button
             type="button"
