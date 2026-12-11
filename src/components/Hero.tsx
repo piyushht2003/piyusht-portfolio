@@ -15,7 +15,7 @@ export default function Hero({ onOpenCommand }: { onOpenCommand?: () => void }) 
   return (
     <section
       id="home"
-      className="relative w-full pt-24 pb-8"
+      className="relative w-full pb-8"
       style={{ borderBottom: "1px solid var(--arch-border)" }}
     >
       <MarginNote
@@ -24,34 +24,32 @@ export default function Hero({ onOpenCommand }: { onOpenCommand?: () => void }) 
         rotate={-3}
       />
 
-      {/* Framed Interactive Dithered Horizon Banner */}
-      <div className="px-6 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full h-44 sm:h-56 rounded-2xl overflow-hidden"
+      {/* Full-Bleed Edge-to-Edge Interactive Dithered Horizon Banner */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="relative w-full h-56 sm:h-72 overflow-hidden"
+        style={{
+          borderBottom: "1px solid var(--arch-border)",
+        }}
+      >
+        <HeroBanner />
+
+        {/* Subtle Corner Hint Pill */}
+        <div
+          className="absolute bottom-3 right-3 z-20 px-2.5 py-1 rounded-full font-mono-tech text-[10px] backdrop-blur-md pointer-events-none"
           style={{
-            border: "1px solid var(--arch-border-strong)",
+            backgroundColor: isLight
+              ? "rgba(255,255,255,0.78)"
+              : "rgba(12,12,18,0.72)",
+            border: "1px solid var(--arch-border)",
+            color: "var(--arch-text-muted)",
           }}
         >
-          <HeroBanner />
-
-          {/* Subtle Corner Hint Pill */}
-          <div
-            className="absolute bottom-3 right-3 z-20 px-2.5 py-1 rounded-full font-mono-tech text-[10px] backdrop-blur-md pointer-events-none"
-            style={{
-              backgroundColor: isLight
-                ? "rgba(255,255,255,0.78)"
-                : "rgba(12,12,18,0.72)",
-              border: "1px solid var(--arch-border)",
-              color: "var(--arch-text-muted)",
-            }}
-          >
-            Click to ripple
-          </div>
-        </motion.div>
-      </div>
+          Click to ripple
+        </div>
+      </motion.div>
 
       {/* Friendly Personal Greeting */}
       <motion.div
