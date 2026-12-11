@@ -4,12 +4,13 @@ import { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { FiCommand, FiDownload, FiMoon, FiSearch, FiSun } from "react-icons/fi";
 import { useTheme } from "./ThemeProvider";
+import AvatarMark from "./AvatarMark";
 
 const NAV_LINKS = [
+  { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Work", href: "#experience" },
   { label: "Projects", href: "#projects" },
-  { label: "Stack", href: "#skills" },
   { label: "Insights", href: "#insights" },
   { label: "Contact", href: "#contact" },
 ] as const;
@@ -19,9 +20,10 @@ interface NavbarProps {
 }
 
 export default function Navbar({ onOpenCommand }: NavbarProps) {
-  const [activeSection, setActiveSection] = useState<string>("");
+  const [activeSection, setActiveSection] = useState<string>("home");
   const [mobileOpen, setMobileOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const isLight = theme === "light";
 
   useEffect(() => {
     const sectionIds = NAV_LINKS.map((l) => l.href.replace("#", ""));
@@ -37,7 +39,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
             setActiveSection(id);
           }
         },
-        { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+        { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
       );
 
       observer.observe(el);
@@ -74,50 +76,47 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
   return (
     <>
       <motion.header
-        initial={{ y: -80, opacity: 0 }}
+        initial={{ y: -60, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, delay: 0.15, ease: [0.76, 0, 0.24, 1] }}
-        className="fixed top-4 left-0 right-0 z-40 px-4 pointer-events-none"
+        transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6 pointer-events-none"
       >
-        <div
-          className="max-w-[820px] mx-auto px-3 sm:px-4 py-2 rounded-full flex items-center justify-between gap-2 backdrop-blur-xl pointer-events-auto transition-colors duration-300"
-          style={{
-            backgroundColor: pillSurface,
-            border: `1px solid ${pillBorder}`,
-          }}
-        >
-          {/* Left: Monogram + Live Availability Dot */}
-          <div className="flex items-center gap-2.5 pl-1">
-            <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              className="flex items-center gap-2"
-            >
-              <span
-                className="font-heading italic text-base font-bold tracking-wider"
-                style={{ color: primaryInk }}
-              >
-                PST
-              </span>
-            </a>
-            <span
-              className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-mono-tech text-[10px] tracking-wider uppercase"
-              style={{
-                backgroundColor: "var(--arch-accent-soft)",
-                color: "var(--arch-accent)",
-                border: "1px solid var(--arch-accent-border)",
-              }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Open
+        <div className="max-w-[1160px] mx-auto flex items-center justify-between gap-3">
+          {/* Left Island: Illustrated Avatar + "Hello! I'm Piyush 👋" Pill */}
+          <a
+            href="#home"
+            onClick={(e) => handleNavClick(e, "#home")}
+            className="group pointer-events-auto inline-flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full backdrop-blur-xl shadow-sm transition-transform duration-200 hover:-translate-y-0.5"
+            style={{
+              backgroundColor: pillSurface,
+              border: `1px solid ${pillBorder}`,
+              color: primaryInk,
+            }}
+          >
+            <AvatarMark
+              size={28}
+              className="transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-105"
+            />
+            <span className="text-xs sm:text-[13px] font-medium tracking-tight whitespace-nowrap">
+              Hello! I&apos;m Piyush
             </span>
-          </div>
+            <span
+              aria-hidden="true"
+              className="inline-block text-sm origin-[70%_70%] animate-[wave_2.4s_ease-in-out_infinite]"
+            >
+              👋
+            </span>
+          </a>
 
-          {/* Center: Desktop Pill Nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          {/* Center Island: Segmented Pill Navigation */}
+          <nav
+            aria-label="Primary"
+            className="hidden md:flex items-center gap-0.5 p-1 rounded-full backdrop-blur-xl shadow-sm pointer-events-auto"
+            style={{
+              backgroundColor: pillSurface,
+              border: `1px solid ${pillBorder}`,
+            }}
+          >
             {NAV_LINKS.map((link) => {
               const sectionId = link.href.replace("#", "");
               const isActive = activeSection === sectionId;
@@ -127,9 +126,13 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="relative px-3 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-200"
+                  className="relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-tight transition-colors duration-200 whitespace-nowrap"
                   style={{
-                    color: isActive ? primaryInk : mutedInk,
+                    color: isActive
+                      ? isLight
+                        ? "#FAFAF5"
+                        : "#292D22"
+                      : mutedInk,
                   }}
                 >
                   {isActive && (
@@ -137,8 +140,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
                       layoutId="activeNavPill"
                       className="absolute inset-0 rounded-full -z-10"
                       style={{
-                        backgroundColor: "var(--arch-accent-soft)",
-                        border: "1px solid var(--arch-accent-border)",
+                        backgroundColor: isLight ? "#292D22" : "#FAFAF5",
                       }}
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
@@ -149,20 +151,23 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
             })}
           </nav>
 
-          {/* Right: Cmd+K, Theme Toggle, Resume */}
-          <div className="flex items-center gap-1.5">
+          {/* Right Island: Search (⌘K), Theme Toggle & Resume */}
+          <div
+            className="pointer-events-auto flex items-center gap-1 p-1 rounded-full backdrop-blur-xl shadow-sm"
+            style={{
+              backgroundColor: pillSurface,
+              border: `1px solid ${pillBorder}`,
+            }}
+          >
             <button
               type="button"
               onClick={onOpenCommand}
               aria-label="Open command palette"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs transition-colors cursor-pointer"
-              style={{
-                color: mutedInk,
-                border: `1px solid ${pillBorder}`,
-              }}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs transition-colors hover:bg-[var(--arch-surface-hover)] cursor-pointer"
+              style={{ color: mutedInk }}
             >
               <FiSearch size={13} />
-              <span className="hidden sm:inline-flex items-center gap-0.5 font-mono-tech text-[10px]">
+              <span className="hidden lg:inline-flex items-center gap-0.5 font-mono-tech text-[10px]">
                 <FiCommand size={10} />K
               </span>
             </button>
@@ -171,11 +176,8 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
               type="button"
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-              className="p-2 rounded-full transition-colors cursor-pointer"
-              style={{
-                color: mutedInk,
-                border: `1px solid ${pillBorder}`,
-              }}
+              className="p-2 rounded-full transition-colors hover:bg-[var(--arch-surface-hover)] cursor-pointer"
+              style={{ color: mutedInk }}
             >
               {theme === "dark" ? <FiSun size={13} /> : <FiMoon size={13} />}
             </button>

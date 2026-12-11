@@ -79,7 +79,7 @@ function groupDaysIntoWeeks(days: GitHubDay[]): GitHubDay[][] {
 
 interface DotHeatmapProps {
   days: GitHubDay[];
-  palette: "violet" | "amber";
+  palette: "emerald" | "amber";
   unitSingular: string;
   unitPlural: string;
   isLight: boolean;
@@ -100,44 +100,44 @@ function DotHeatmap({
     if (level === 0) {
       return {
         backgroundColor: isLight
-          ? "rgba(20, 16, 38, 0.06)"
-          : "rgba(255, 255, 255, 0.06)",
+          ? "rgba(237, 240, 225, 0.9)"
+          : "rgba(226, 227, 214, 0.08)",
         border: `1px solid ${
-          isLight ? "rgba(20, 16, 38, 0.08)" : "rgba(255, 255, 255, 0.06)"
+          isLight ? "#E2E3D6" : "rgba(226, 227, 214, 0.14)"
         }`,
       };
     }
 
     const palettes: Record<
-      "violet" | "amber",
+      "emerald" | "amber",
       { light: Record<1 | 2 | 3 | 4, string>; dark: Record<1 | 2 | 3 | 4, string> }
     > = {
-      violet: {
+      emerald: {
         light: {
-          1: "rgba(109, 40, 217, 0.28)",
-          2: "rgba(109, 40, 217, 0.5)",
-          3: "rgba(109, 40, 217, 0.75)",
-          4: "#6d28d9",
+          1: "rgba(119, 131, 75, 0.3)",
+          2: "rgba(119, 131, 75, 0.58)",
+          3: "#77834B",
+          4: "#292D22",
         },
         dark: {
-          1: "rgba(167, 139, 250, 0.25)",
-          2: "rgba(167, 139, 250, 0.48)",
-          3: "rgba(167, 139, 250, 0.74)",
-          4: "#a78bfa",
+          1: "rgba(119, 131, 75, 0.3)",
+          2: "rgba(119, 131, 75, 0.56)",
+          3: "#77834B",
+          4: "#EDF0E1",
         },
       },
       amber: {
         light: {
-          1: "rgba(217, 119, 6, 0.28)",
-          2: "rgba(217, 119, 6, 0.5)",
-          3: "rgba(217, 119, 6, 0.76)",
-          4: "#d97706",
+          1: "rgba(143, 116, 59, 0.28)",
+          2: "rgba(143, 116, 59, 0.52)",
+          3: "#8F743B",
+          4: "#5E4C24",
         },
         dark: {
-          1: "rgba(251, 191, 36, 0.24)",
-          2: "rgba(251, 191, 36, 0.46)",
-          3: "rgba(251, 191, 36, 0.72)",
-          4: "#fbbf24",
+          1: "rgba(204, 173, 107, 0.25)",
+          2: "rgba(204, 173, 107, 0.48)",
+          3: "#CCAD6B",
+          4: "#FAFAF5",
         },
       },
     };
@@ -290,9 +290,9 @@ export default function BeyondTheCode() {
   }, []);
 
   const difficultyAccent: Record<"Easy" | "Medium" | "Hard", string> = {
-    Easy: isLight ? "#059669" : "#34d399",
-    Medium: isLight ? "#d97706" : "#fbbf24",
-    Hard: isLight ? "#dc2626" : "#f87171",
+    Easy: "var(--arch-teal)",
+    Medium: "var(--arch-amber)",
+    Hard: "var(--arch-rose)",
   };
 
   return (
@@ -353,8 +353,8 @@ export default function BeyondTheCode() {
                 <span
                   className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                   style={{
-                    backgroundColor: "var(--arch-surface-elevated)",
-                    border: "1px solid var(--arch-border)",
+                    backgroundColor: "var(--arch-accent-soft)",
+                    border: "1px solid var(--arch-accent-border)",
                     color: "var(--arch-accent)",
                   }}
                 >
@@ -422,7 +422,7 @@ export default function BeyondTheCode() {
 
                 <DotHeatmap
                   days={github.days}
-                  palette="violet"
+                  palette="emerald"
                   unitSingular="commit"
                   unitPlural="commits"
                   isLight={isLight}
@@ -511,9 +511,9 @@ export default function BeyondTheCode() {
                 <span
                   className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                   style={{
-                    backgroundColor: "var(--arch-surface-elevated)",
-                    border: "1px solid var(--arch-border)",
-                    color: isLight ? "#d97706" : "#fbbf24",
+                    backgroundColor: "var(--arch-amber-soft)",
+                    border: "1px solid var(--arch-amber-border)",
+                    color: "var(--arch-amber)",
                   }}
                 >
                   <FiCode size={15} />

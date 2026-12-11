@@ -9,6 +9,13 @@ type FilterCategory = "all" | "frontend" | "fullstack";
 
 const FRONTEND_IDS = ["nivsss-heritage", "vrtx-concept", "vespera-home"];
 
+const CARD_ACCENTS = [
+  { color: "var(--arch-rose)", soft: "var(--arch-rose-soft)", border: "var(--arch-rose-border)" },
+  { color: "var(--arch-teal)", soft: "var(--arch-teal-soft)", border: "var(--arch-teal-border)" },
+  { color: "var(--arch-sky)", soft: "var(--arch-sky-soft)", border: "var(--arch-sky-border)" },
+  { color: "var(--arch-amber)", soft: "var(--arch-amber-soft)", border: "var(--arch-amber-border)" },
+] as const;
+
 interface ProjectsProps {
   onSelectProject: (project: Project) => void;
 }
@@ -55,7 +62,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
       >
         <span
           className="font-mono-tech text-[11px] tracking-[0.14em]"
-          style={{ color: "var(--arch-accent)" }}
+          style={{ color: "var(--arch-rose)" }}
         >
           03 · Projects
         </span>
@@ -127,6 +134,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
             : index >= 2
             ? "border-t"
             : "";
+          const accent = CARD_ACCENTS[index % CARD_ACCENTS.length];
           const hasValidGithub =
             Boolean(project.githubUrl) && project.githubUrl !== "#";
 
@@ -155,7 +163,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
                   <div className="flex items-center gap-2">
                     <span
                       className="font-mono-tech text-[11px] tracking-[0.16em]"
-                      style={{ color: "var(--arch-accent)" }}
+                      style={{ color: accent.color }}
                     >
                       {num}
                     </span>
@@ -163,9 +171,9 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
                       <span
                         className="font-mono-tech text-[10px] uppercase tracking-[0.14em] px-2 py-0.5 rounded-full"
                         style={{
-                          backgroundColor: "var(--arch-accent-soft)",
-                          border: "1px solid var(--arch-accent-border)",
-                          color: "var(--arch-accent)",
+                          backgroundColor: accent.soft,
+                          border: `1px solid ${accent.border}`,
+                          color: accent.color,
                         }}
                       >
                         Featured
@@ -218,7 +226,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
                 </h3>
                 <p
                   className="font-heading italic text-sm mb-3"
-                  style={{ color: "var(--arch-accent)" }}
+                  style={{ color: accent.color }}
                 >
                   {project.tagline}
                 </p>
@@ -257,8 +265,8 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
                 </div>
 
                 <span
-                  className="font-mono-tech text-[10px] tracking-wider shrink-0 opacity-75 group-hover:opacity-100"
-                  style={{ color: "var(--arch-accent)" }}
+                  className="font-mono-tech text-[10px] tracking-wider shrink-0 opacity-80 group-hover:opacity-100"
+                  style={{ color: accent.color }}
                 >
                   Peek inside →
                 </span>

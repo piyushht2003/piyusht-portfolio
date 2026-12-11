@@ -3,6 +3,13 @@
 import { skills } from "@/lib/data";
 import MarginNote from "./MarginNote";
 
+const ROW_ACCENTS = [
+  "var(--arch-sky)",
+  "var(--arch-violet)",
+  "var(--arch-teal)",
+  "var(--arch-amber)",
+] as const;
+
 export default function Skills() {
   return (
     <section
@@ -19,7 +26,7 @@ export default function Skills() {
       >
         <span
           className="font-mono-tech text-[11px] tracking-[0.14em]"
-          style={{ color: "var(--arch-accent)" }}
+          style={{ color: "var(--arch-amber)" }}
         >
           04 · Stack
         </span>
@@ -60,8 +67,12 @@ export default function Skills() {
             {/* Left Index & Category */}
             <div className="sm:col-span-4 flex items-center gap-2.5 pt-1">
               <span
+                className="w-2 h-2 rounded-full shrink-0"
+                style={{ backgroundColor: ROW_ACCENTS[idx % ROW_ACCENTS.length] }}
+              />
+              <span
                 className="font-mono-tech text-[11px]"
-                style={{ color: "var(--arch-accent)" }}
+                style={{ color: ROW_ACCENTS[idx % ROW_ACCENTS.length] }}
               >
                 0{idx + 1}
               </span>

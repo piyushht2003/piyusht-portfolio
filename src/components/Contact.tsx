@@ -29,7 +29,7 @@ export default function Contact() {
       >
         <span
           className="font-mono-tech text-[11px] tracking-[0.14em]"
-          style={{ color: "var(--arch-accent)" }}
+          style={{ color: "var(--arch-rose)" }}
         >
           06 · Say hello
         </span>
@@ -78,7 +78,7 @@ export default function Contact() {
             className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-mono-tech transition-colors hover:bg-[var(--arch-accent-soft)] break-all"
             style={{ color: "var(--arch-text)" }}
           >
-            <FiMail size={14} style={{ color: "var(--arch-accent)" }} />
+            <FiMail size={14} style={{ color: "var(--arch-rose)" }} />
             {personalInfo.email}
             <FiArrowUpRight size={14} style={{ color: "var(--arch-text-dim)" }} />
           </a>

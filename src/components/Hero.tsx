@@ -57,8 +57,39 @@ export default function Hero({ onOpenCommand }: { onOpenCommand?: () => void }) 
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-        className="px-6 sm:px-8 pt-7"
+        className="relative px-6 sm:px-8 pt-7"
       >
+        {/* Playful Multiplayer Cursor Badge */}
+        <div
+          aria-hidden="true"
+          className="hidden md:flex flex-col items-start absolute right-10 bottom-2 pointer-events-none select-none animate-[float_5.5s_ease-in-out_infinite]"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 18 18"
+            fill="none"
+            className="-ml-2 -mb-0.5"
+            style={{ color: "var(--arch-accent)" }}
+          >
+            <path
+              d="M2.5 2L7.2 15.2L9.4 9.6L15 7.4L2.5 2Z"
+              fill="currentColor"
+              stroke="#ffffff"
+              strokeWidth="1.2"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span
+            className="ml-2 px-2.5 py-0.5 rounded-full text-[11px] font-medium shadow-sm"
+            style={{
+              backgroundColor: "#77834B",
+              color: "#FAFAF5",
+            }}
+          >
+            Piyush
+          </span>
+        </div>
         {/* Name + Location + Availability Meta */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <h1
@@ -72,16 +103,15 @@ export default function Hero({ onOpenCommand }: { onOpenCommand?: () => void }) 
             <div
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono-tech text-[11px]"
               style={{
-                backgroundColor: isLight
-                  ? "rgba(16, 185, 129, 0.1)"
-                  : "rgba(52, 211, 153, 0.12)",
-                border: isLight
-                  ? "1px solid rgba(16, 185, 129, 0.28)"
-                  : "1px solid rgba(52, 211, 153, 0.28)",
-                color: isLight ? "#047857" : "#34d399",
+                backgroundColor: "var(--arch-accent-soft)",
+                border: "1px solid var(--arch-accent-border)",
+                color: "var(--arch-accent)",
               }}
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span
+                className="w-1.5 h-1.5 rounded-full animate-pulse"
+                style={{ backgroundColor: "#77834B" }}
+              />
               <span>Open to opportunities</span>
             </div>
 
@@ -111,10 +141,8 @@ export default function Hero({ onOpenCommand }: { onOpenCommand?: () => void }) 
             aria-hidden="true"
             className="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs"
             style={{
-              backgroundColor: isLight ? "#fef3c7" : "rgba(251, 191, 36, 0.14)",
-              border: isLight
-                ? "1px solid #fde68a"
-                : "1px solid rgba(251, 191, 36, 0.3)",
+              backgroundColor: isLight ? "#EDF0E1" : "#3A4031",
+              border: "1px solid var(--arch-border-strong)",
             }}
           >
             ✌️
@@ -157,8 +185,8 @@ export default function Hero({ onOpenCommand }: { onOpenCommand?: () => void }) 
             }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-transform duration-150 hover:-translate-y-0.5"
             style={{
-              backgroundColor: "var(--arch-accent)",
-              color: "#ffffff",
+              backgroundColor: isLight ? "#292D22" : "#FAFAF5",
+              color: isLight ? "#FAFAF5" : "#292D22",
             }}
           >
             <FiMail size={13} />

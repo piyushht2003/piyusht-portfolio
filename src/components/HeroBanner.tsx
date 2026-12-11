@@ -70,8 +70,8 @@ export default function HeroBanner() {
 
       const t = prefersReduced ? 0 : now * 0.0008;
 
-      // Clear background
-      ctx.fillStyle = isLight ? "#f8f6ff" : "#0b0a12";
+      // Clear background using exact palette base
+      ctx.fillStyle = isLight ? "#FAFAF5" : "#292D22";
       ctx.fillRect(0, 0, width, height);
 
       const px = pointerRef.current.x;
@@ -136,33 +136,31 @@ export default function HeroBanner() {
           if (ny >= wave3) {
             const depth = (ny - wave3) / Math.max(0.05, 1 - wave3);
             if (depth + 0.2 > threshold) {
-              color = isLight ? "#6d28d9" : "#8b5cf6";
+              color = isLight ? "#292D22" : "#77834B";
             } else if (depth + 0.45 > threshold) {
-              color = isLight ? "#a78bfa" : "#5b21b6";
+              color = isLight ? "#5E693A" : "#616C3D";
             }
           } else if (ny >= wave2) {
             const band = (ny - wave2) / Math.max(0.05, wave3 - wave2);
             if (band * 0.85 + 0.15 > threshold) {
-              color = isLight ? "#c4b5fd" : "#4c1d95";
+              color = isLight ? "#77834B" : "#444C2E";
             }
           } else if (ny >= wave1) {
             const band = (ny - wave1) / Math.max(0.05, wave2 - wave1);
-            // Warm peach/coral horizon band
             if (band * 0.75 + 0.1 > threshold) {
-              color = isLight ? "#fda4af" : "#f59e0b";
+              color = isLight ? "#E2E3D6" : "#E2E3D6";
             } else if (band * 0.9 > threshold) {
-              color = isLight ? "#93c5fd" : "#38bdf8";
+              color = isLight ? "#EDF0E1" : "#77834B";
             }
           } else {
-            // Subtle sky grain / twinkling pixels
             const skyFade = (1 - ny / Math.max(wave1, 0.1)) * 0.22;
             const spark =
               Math.sin(c * 12.9898 + r * 78.233 + Math.floor(t * 2)) * 43758.5453;
             const frac = spark - Math.floor(spark);
             if (frac > 0.992) {
-              color = isLight ? "#a78bfa" : "#e9d5ff";
+              color = isLight ? "#77834B" : "#EDF0E1";
             } else if (skyFade > threshold) {
-              color = isLight ? "#e0e7ff" : "#17142b";
+              color = isLight ? "#EDF0E1" : "#313629";
             }
           }
 

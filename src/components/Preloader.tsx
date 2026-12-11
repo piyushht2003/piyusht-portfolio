@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useTheme } from "./ThemeProvider";
+import AvatarMark from "./AvatarMark";
 
 interface PreloaderProps {
   onComplete: () => void;
@@ -70,13 +71,12 @@ export default function Preloader({ onComplete }: PreloaderProps) {
               border: "1px solid var(--arch-border-strong)",
             }}
           >
-            {/* Top Pastel / Violet Gradient Accent Strip */}
+            {/* Top Palette Gradient Accent Strip */}
             <div
               className="h-1.5 w-full"
               style={{
-                background: isLight
-                  ? "linear-gradient(90deg, #6d28d9 0%, #60a5fa 55%, #fda4af 100%)"
-                  : "linear-gradient(90deg, #8b5cf6 0%, #38bdf8 55%, #f59e0b 100%)",
+                background:
+                  "linear-gradient(90deg, #292D22 0%, #77834B 45%, #EDF0E1 78%, #E2E3D6 100%)",
               }}
             />
 
@@ -85,26 +85,19 @@ export default function Preloader({ onComplete }: PreloaderProps) {
               className="px-6 py-4 flex items-center justify-between"
               style={{ borderBottom: "1px solid var(--arch-border)" }}
             >
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
+                <AvatarMark size={26} />
                 <span
-                  className="font-heading italic font-bold text-lg tracking-wider"
+                  className="text-xs font-medium tracking-tight"
                   style={{ color: "var(--arch-text)" }}
                 >
-                  PST
+                  Hello! I&apos;m Piyush
                 </span>
                 <span
                   aria-hidden="true"
-                  className="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs"
-                  style={{
-                    backgroundColor: isLight
-                      ? "#fef3c7"
-                      : "rgba(251, 191, 36, 0.14)",
-                    border: isLight
-                      ? "1px solid #fde68a"
-                      : "1px solid rgba(251, 191, 36, 0.3)",
-                  }}
+                  className="inline-block text-sm origin-[70%_70%] animate-[wave_2.4s_ease-in-out_infinite]"
                 >
-                  ✌️
+                  👋
                 </span>
               </div>
 

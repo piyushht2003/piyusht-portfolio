@@ -62,7 +62,7 @@ export default function About() {
       >
         <span
           className="font-mono-tech text-[11px] tracking-[0.14em]"
-          style={{ color: "var(--arch-accent)" }}
+          style={{ color: "var(--arch-sky)" }}
         >
           01 · About
         </span>
@@ -71,7 +71,7 @@ export default function About() {
           style={{ color: "var(--arch-text-muted)" }}
         >
           <span className="inline-flex items-center gap-1.5">
-            <FiMapPin size={12} style={{ color: "var(--arch-accent)" }} />
+            <FiMapPin size={12} style={{ color: "var(--arch-sky)" }} />
             {personalInfo.location}
           </span>
           <span style={{ color: "var(--arch-text-dim)" }}>•</span>
@@ -94,9 +94,9 @@ export default function About() {
           <span
             className="font-mono-tech text-[10px] uppercase tracking-[0.16em] px-2.5 py-1 rounded-full"
             style={{
-              backgroundColor: "var(--arch-accent-soft)",
-              border: "1px solid var(--arch-accent-border)",
-              color: "var(--arch-accent)",
+              backgroundColor: "var(--arch-sky-soft)",
+              border: "1px solid var(--arch-sky-border)",
+              color: "var(--arch-sky)",
             }}
           >
             Frontend Dev
@@ -108,9 +108,9 @@ export default function About() {
             <span
               className="mt-0.5 w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
               style={{
-                backgroundColor: "rgba(56, 189, 248, 0.12)",
-                border: "1px solid rgba(56, 189, 248, 0.28)",
-                color: "#0284c7",
+                backgroundColor: "var(--arch-sky-soft)",
+                border: "1px solid var(--arch-sky-border)",
+                color: "var(--arch-sky)",
               }}
             >
               <FiLayout size={15} />
@@ -135,9 +135,9 @@ export default function About() {
             <span
               className="mt-0.5 w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
               style={{
-                backgroundColor: "var(--arch-accent-soft)",
-                border: "1px solid var(--arch-accent-border)",
-                color: "var(--arch-accent)",
+                backgroundColor: "var(--arch-violet-soft)",
+                border: "1px solid var(--arch-violet-border)",
+                color: "var(--arch-violet)",
               }}
             >
               <FiZap size={15} />
@@ -161,9 +161,9 @@ export default function About() {
             <span
               className="mt-0.5 w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
               style={{
-                backgroundColor: "rgba(245, 158, 11, 0.12)",
-                border: "1px solid rgba(245, 158, 11, 0.28)",
-                color: "#d97706",
+                backgroundColor: "var(--arch-amber-soft)",
+                border: "1px solid var(--arch-amber-border)",
+                color: "var(--arch-amber)",
               }}
             >
               <FiCompass size={15} />
@@ -194,7 +194,7 @@ export default function About() {
             color: "var(--arch-text-muted)",
           }}
         >
-          <span style={{ color: "var(--arch-accent)" }}>edu</span>
+          <span style={{ color: "var(--arch-sky)" }}>edu</span>
           <span>
             {education.degree} in {education.field} — {education.institution} (
             {education.graduationYear})
@@ -223,7 +223,7 @@ export default function About() {
               style={{
                 backgroundColor: "var(--arch-surface-elevated)",
                 border: "1px solid var(--arch-border)",
-                color: "var(--arch-accent)",
+                color: "var(--arch-text)",
               }}
             >
               <FiGithub size={16} />
@@ -265,9 +265,9 @@ export default function About() {
             <span
               className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
               style={{
-                backgroundColor: "var(--arch-surface-elevated)",
-                border: "1px solid var(--arch-border)",
-                color: "var(--arch-accent)",
+                backgroundColor: "var(--arch-sky-soft)",
+                border: "1px solid var(--arch-sky-border)",
+                color: "var(--arch-sky)",
               }}
             >
               <FiLinkedin size={16} />
@@ -306,9 +306,9 @@ export default function About() {
             <span
               className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
               style={{
-                backgroundColor: "var(--arch-surface-elevated)",
-                border: "1px solid var(--arch-border)",
-                color: "var(--arch-accent)",
+                backgroundColor: "var(--arch-rose-soft)",
+                border: "1px solid var(--arch-rose-border)",
+                color: "var(--arch-rose)",
               }}
             >
               <FiMail size={16} />
@@ -355,9 +355,9 @@ export default function About() {
             <span
               className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
               style={{
-                backgroundColor: "var(--arch-surface-elevated)",
-                border: "1px solid var(--arch-border)",
-                color: "var(--arch-accent)",
+                backgroundColor: "var(--arch-teal-soft)",
+                border: "1px solid var(--arch-teal-border)",
+                color: "var(--arch-teal)",
               }}
             >
               <FiPhone size={15} />
