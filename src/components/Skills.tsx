@@ -29,7 +29,7 @@ export default function Skills() {
           className="font-mono-tech text-[11px] tracking-[0.14em]"
           style={{ color: "var(--arch-amber)" }}
         >
-          04 · Stack
+          03 · Stack
         </span>
         <span
           className="font-mono-tech text-[11px]"

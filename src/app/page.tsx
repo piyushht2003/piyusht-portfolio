@@ -5,12 +5,10 @@ import Preloader from "@/components/Preloader";
 import Navbar from "@/components/Navbar";
 import CustomCursor from "@/components/CustomCursor";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
-import BeyondTheCode from "@/components/BeyondTheCode";
-import Playground from "@/components/Playground";
+import KokomiPreview from "@/components/KokomiPreview";
 import XPresence from "@/components/XPresence";
 import Contact from "@/components/Contact";
 import ScrollProgress from "@/components/ScrollProgress";
@@ -44,7 +42,7 @@ export default function Home() {
       {loading && <Preloader onComplete={() => setLoading(false)} />}
       <ScrollProgress />
       <SectionRail />
-      <Navbar onOpenCommand={() => setCommandOpen(true)} />
+      <Navbar />
 
       <CommandPalette
         open={commandOpen}
@@ -66,9 +64,7 @@ export default function Home() {
           borderRight: "1px solid var(--arch-border)",
         }}
       >
-        <Hero onOpenCommand={() => setCommandOpen(true)} />
-        <div className="arch-dashed-band" />
-        <About />
+        <Hero />
         <div className="arch-dashed-band" />
         <Experience />
         <div className="arch-dashed-band" />
@@ -76,9 +72,7 @@ export default function Home() {
         <div className="arch-dashed-band" />
         <Skills />
         <div className="arch-dashed-band" />
-        <BeyondTheCode />
-        <div className="arch-dashed-band" />
-        <Playground />
+        <KokomiPreview />
         <div className="arch-dashed-band" />
         <XPresence />
         <div className="arch-dashed-band" />

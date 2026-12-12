@@ -19,34 +19,40 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Piyush Singh Thakur | Frontend Engineer",
+  title: "Piyush Singh Thakur | Frontend Developer",
   description:
-    "Frontend Engineer specialized in architecting immersive, responsive user interfaces using Next.js, TypeScript, and Framer Motion. Building premium digital experiences.",
+    "Piyush Singh Thakur is a frontend developer in Jabalpur, India, building responsive web interfaces with React, Next.js, and JavaScript. Explore his work.",
+  applicationName: "Piyush Singh Thakur Portfolio",
   keywords: [
-    "Frontend Engineer",
-    "React Developer",
-    "Next.js",
-    "TypeScript",
-    "Framer Motion",
-    "Portfolio",
     "Piyush Singh Thakur",
+    "Frontend Developer",
+    "React Developer",
+    "Next.js Developer",
+    "JavaScript",
+    "Responsive Web Design",
+    "Jabalpur",
+    "Frontend Portfolio",
   ],
   authors: [{ name: "Piyush Singh Thakur" }],
+  creator: "Piyush Singh Thakur",
+  publisher: "Piyush Singh Thakur",
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "Piyush Singh Thakur | Frontend Engineer",
+    title: "Piyush Singh Thakur | Frontend Developer",
     description:
-      "Frontend Engineer crafting immersive digital experiences with Next.js, TypeScript, and Framer Motion.",
+      "Explore Piyush Singh Thakur’s frontend work, including responsive web interfaces and projects built with React, Next.js, and JavaScript.",
+    siteName: "Piyush Singh Thakur Portfolio",
+    locale: "en_IN",
     type: "website",
-    locale: "en_US",
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Piyush Singh Thakur | Frontend Engineer",
+    card: "summary",
+    title: "Piyush Singh Thakur | Frontend Developer",
     description:
-      "Frontend Engineer crafting immersive digital experiences with Next.js, TypeScript, and Framer Motion.",
+      "Frontend developer building responsive web interfaces with React, Next.js, and JavaScript.",
+    creator: "@pxvush",
   },
 };
-
 export default function RootLayout({
   children,
 }: Readonly<{

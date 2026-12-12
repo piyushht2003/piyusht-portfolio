@@ -41,7 +41,7 @@ export default function Contact() {
           className="font-mono-tech text-[11px] tracking-[0.14em]"
           style={{ color: "var(--arch-rose)" }}
         >
-          08 · Say hello
+          06 · Say hello
         </span>
         <span
           className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full font-mono-tech text-[11px]"
@@ -230,7 +230,9 @@ export default function Contact() {
                   color: "var(--arch-text)",
                 }}
               >
-                <span style={{ color: cfg.color }}>{cfg.icon}</span>
+                {social.icon !== "email" && (
+                  <span style={{ color: cfg.color }}>{cfg.icon}</span>
+                )}
                 {social.label}
               </a>
             );

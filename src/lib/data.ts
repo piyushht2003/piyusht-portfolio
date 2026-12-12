@@ -68,10 +68,6 @@ export interface Education {
   location?: string;
 }
 
-export interface Stat {
-  value: string;
-  label: string;
-}
 
 /* ── Data ──────────────────────────────────────────────────── */
 
@@ -99,17 +95,11 @@ export const personalInfo: PersonalInfo = {
       href: "https://x.com/pxvush",
       icon: "twitter",
     },
-    {
-      label: "Email",
-      href: "mailto:piyushsinghthakur128@gmail.com",
-      icon: "email",
-    },
   ],
 };
 
 export const navItems: NavItem[] = [
   { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
@@ -129,13 +119,11 @@ export const experience: ExperienceEntry[] = [
     endDate: "March 2025",
     location: "Jabalpur, India",
     summary:
-      "Worked on developing the company's web presence for an ethnic apparel business, building its website from the ground up.",
+      "I spent a year building the brand's web presence from the ground up, with a focus on clear product pages and easy customer enquiries.",
     description: [
-      "Developed responsive website interfaces using React.js, JavaScript, HTML, and Tailwind CSS.",
-      "Built landing pages and product detail pages for the apparel catalogue.",
-      "Created and refined multiple UI layouts to improve visual presentation and usability.",
-      "Implemented interactive contact and WhatsApp enquiry functionality.",
-      "Adapted website layouts for mobile, tablet, and desktop screens.",
+      "Built responsive landing and product pages for the apparel catalogue.",
+      "Refined layouts and product presentation for mobile, tablet, and desktop.",
+      "Added WhatsApp and contact enquiry flows so customers could reach the business.",
     ],
     techStack: ["React.js", "JavaScript", "HTML", "Tailwind CSS"],
   },
@@ -434,29 +422,3 @@ export const education: Education = {
   location: "Jabalpur, MP",
 };
 
-export const stats: Stat[] = [
-  {
-    value: "35%",
-    label: "Re-render Reduction",
-  },
-  {
-    value: "40%",
-    label: "Layout Defects Reduced",
-  },
-  {
-    value: "30%",
-    label: "Page Load Improvement",
-  },
-  {
-    value: "99.9%",
-    label: "Uptime Maintained",
-  },
-];
-
-// Paste 2-4 real tweet URLs from https://x.com/pxvush here to show them via X oEmbed
-// when X_BEARER_TOKEN or X_RSS_URL are not configured:
-export const xTweetUrls: string[] = [
-  "https://x.com/pxvush/status/2131680392164016158",
-  "https://x.com/pxvush/status/2131679762859032986",
-  "https://x.com/pxvush/status/2131677192396689725",
-];

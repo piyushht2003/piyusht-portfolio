@@ -2,26 +2,18 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { FiCommand, FiDownload, FiMoon, FiSearch, FiSun } from "react-icons/fi";
+import { FiDownload, FiMoon, FiSun } from "react-icons/fi";
 import { useTheme } from "./ThemeProvider";
 import AvatarMark from "./AvatarMark";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
   { label: "Work", href: "#experience" },
   { label: "Projects", href: "#projects" },
-  { label: "Insights", href: "#insights" },
-  { label: "Lab", href: "#lab" },
-  { label: "On X", href: "#x" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
-interface NavbarProps {
-  onOpenCommand: () => void;
-}
 
-export default function Navbar({ onOpenCommand }: NavbarProps) {
+export default function Navbar() {
   const [activeSection, setActiveSection] = useState<string>("home");
   const [mobileOpen, setMobileOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
@@ -81,14 +73,14 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
         initial={{ y: -60, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6 pointer-events-none"
+        className="fixed top-3 left-0 right-0 z-40 px-3 sm:top-4 sm:px-6 pointer-events-none"
       >
-        <div className="max-w-[1160px] mx-auto flex items-center justify-between gap-3">
-          {/* Left Island: Illustrated Avatar + "Hello! I'm Piyush 👋" Pill */}
+        <div className="max-w-[1160px] mx-auto flex items-center justify-between gap-2 sm:gap-3">
+          {/* Left Island: Illustrated Avatar + "Home link" Pill */}
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, "#home")}
-            className="group pointer-events-auto inline-flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full backdrop-blur-xl shadow-sm transition-transform duration-200 hover:-translate-y-0.5"
+            className="group pointer-events-auto inline-flex items-center gap-2 pl-1 pr-2.5 py-1 sm:gap-2.5 sm:pl-1.5 sm:pr-3.5 sm:py-1.5 rounded-full backdrop-blur-xl shadow-sm transition-transform duration-200 hover:-translate-y-0.5"
             style={{
               backgroundColor: pillSurface,
               border: `1px solid ${pillBorder}`,
@@ -96,17 +88,11 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
             }}
           >
             <AvatarMark
-              size={30}
+              size={26}
               className="transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-105"
             />
             <span className="text-xs sm:text-[13px] font-medium tracking-tight whitespace-nowrap">
-              Hello! I&apos;m Piyush
-            </span>
-            <span
-              aria-hidden="true"
-              className="inline-block text-sm origin-[70%_70%] animate-[wave_2.4s_ease-in-out_infinite]"
-            >
-              👋
+              Piyush
             </span>
           </a>
 
@@ -123,7 +109,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
               const sectionId = link.href.replace("#", "");
               const isActive = activeSection === sectionId;
 
-              const isSecondary = sectionId === "lab" || sectionId === "x";
+              const isSecondary = sectionId === "kokomi" || sectionId === "x";
 
               return (
                 <a
@@ -157,32 +143,20 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
             })}
           </nav>
 
-          {/* Right Island: Search (⌘K), Theme Toggle & Resume */}
+          {/* Right Island: Theme Toggle & Resume */}
           <div
-            className="pointer-events-auto flex items-center gap-1 p-1 rounded-full backdrop-blur-xl shadow-sm"
+            className="pointer-events-auto flex items-center gap-1.5 p-0.5 sm:gap-1 sm:p-1 rounded-full backdrop-blur-xl shadow-sm"
             style={{
               backgroundColor: pillSurface,
               border: `1px solid ${pillBorder}`,
             }}
           >
-            <button
-              type="button"
-              onClick={onOpenCommand}
-              aria-label="Open command palette"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs transition-colors hover:bg-[var(--arch-surface-hover)] cursor-pointer"
-              style={{ color: mutedInk }}
-            >
-              <FiSearch size={13} />
-              <span className="hidden lg:inline-flex items-center gap-0.5 font-mono-tech text-[10px]">
-                <FiCommand size={10} />K
-              </span>
-            </button>
 
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-              className="p-2 rounded-full transition-colors hover:bg-[var(--arch-surface-hover)] cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-full transition-colors hover:bg-[var(--arch-surface-hover)] cursor-pointer"
               style={{ color: mutedInk }}
             >
               {theme === "dark" ? <FiSun size={13} /> : <FiMoon size={13} />}
@@ -191,21 +165,22 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
             <a
               href="/resume.pdf"
               download
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors"
+              aria-label="Download resume"
+              className="inline-flex h-7 w-auto sm:h-auto items-center justify-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full text-xs font-medium transition-colors"
               style={{
                 color: primaryInk,
                 backgroundColor: "var(--arch-accent-soft)",
                 border: "1px solid var(--arch-accent-border)",
               }}
             >
-              Resume <FiDownload size={12} />
+              <span>Resume</span> <FiDownload size={12} />
             </a>
 
             {/* Mobile Hamburger */}
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="md:hidden relative w-8 h-8 flex flex-col items-center justify-center gap-[5px] cursor-pointer"
+              className="md:hidden relative w-7 h-7 sm:w-8 sm:h-8 flex flex-col items-center justify-center gap-[5px] cursor-pointer"
               aria-label="Toggle menu"
             >
               <motion.span
@@ -237,7 +212,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
             className="fixed inset-0 z-[35] flex flex-col items-center justify-center backdrop-blur-xl"
             style={{ backgroundColor: "var(--arch-surface)" }}
           >
-            <nav className="flex flex-col items-center gap-6">
+            <nav className="flex flex-col items-center gap-4 sm:gap-6">
               {NAV_LINKS.map((link, i) => (
                 <motion.a
                   key={link.href}
@@ -247,7 +222,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.3, delay: i * 0.05 }}
-                  className="font-heading italic text-3xl tracking-wide"
+                  className="font-heading italic text-2xl sm:text-3xl tracking-wide"
                   style={{
                     color:
                       activeSection === link.href.replace("#", "")
@@ -261,7 +236,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
               <a
                 href="/resume.pdf"
                 download
-                className="mt-4 inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium"
+                className="mt-3 sm:mt-4 inline-flex items-center gap-2 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-sm font-medium"
                 style={{
                   color: "var(--arch-text)",
                   backgroundColor: "var(--arch-accent-soft)",

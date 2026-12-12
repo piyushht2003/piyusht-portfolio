@@ -4,12 +4,9 @@ import { useTheme } from "./ThemeProvider";
 
 export type HeadingColorVariant =
   | "hero"
-  | "about"
   | "work"
   | "projects"
   | "stack"
-  | "insights"
-  | "lab"
   | "x"
   | "contact";
 
@@ -22,12 +19,6 @@ const GRADIENTS: Record<
     dark: "linear-gradient(120deg, #FB923C 0%, #FB7185 52%, #C084FC 100%)",
     fallbackLight: "#E11D48",
     fallbackDark: "#FB7185",
-  },
-  about: {
-    light: "linear-gradient(120deg, #6D28D9 0%, #0891B2 100%)",
-    dark: "linear-gradient(120deg, #A78BFA 0%, #22D3EE 100%)",
-    fallbackLight: "#6D28D9",
-    fallbackDark: "#A78BFA",
   },
   work: {
     light: "linear-gradient(120deg, #059669 0%, #0D9488 100%)",
@@ -46,18 +37,6 @@ const GRADIENTS: Record<
     dark: "linear-gradient(120deg, #FBBF24 0%, #FB923C 100%)",
     fallbackLight: "#D97706",
     fallbackDark: "#FBBF24",
-  },
-  insights: {
-    light: "linear-gradient(120deg, #65A30D 0%, #16A34A 100%)",
-    dark: "linear-gradient(120deg, #A3E635 0%, #4ADE80 100%)",
-    fallbackLight: "#16A34A",
-    fallbackDark: "#4ADE80",
-  },
-  lab: {
-    light: "linear-gradient(120deg, #2563EB 0%, #06B6D4 100%)",
-    dark: "linear-gradient(120deg, #60A5FA 0%, #22D3EE 100%)",
-    fallbackLight: "#2563EB",
-    fallbackDark: "#60A5FA",
   },
   x: {
     light: "linear-gradient(120deg, #0284C7 0%, #4F46E5 100%)",

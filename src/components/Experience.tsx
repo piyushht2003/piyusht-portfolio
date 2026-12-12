@@ -57,13 +57,7 @@ export default function Experience() {
           className="font-mono-tech text-[11px] tracking-[0.14em]"
           style={{ color: "var(--arch-accent)" }}
         >
-          02 · Experience
-        </span>
-        <span
-          className="font-mono-tech text-[11px]"
-          style={{ color: "var(--arch-text-dim)" }}
-        >
-          {experience.length} {experience.length === 1 ? "role" : "roles"}
+          01 · Experience
         </span>
       </div>
 
@@ -79,7 +73,7 @@ export default function Experience() {
           Work{" "}
           <GradientWord
             variant="work"
-            className="font-body not-italic font-bold uppercase tracking-tight"
+            className="font-body not-italic font-bold tracking-tight"
           >
             Experience
           </GradientWord>
@@ -153,25 +147,32 @@ export default function Experience() {
                 </p>
               )}
 
-              {/* Highlights */}
-              <ul className="flex flex-col gap-2.5 mb-6">
-                {item.description.map((bullet, i) => (
-                  <li key={i} className="flex items-start gap-3">
+              {/* What I built */}
+              <div className="mb-6 grid gap-2.5 sm:grid-cols-3">
+                {item.description.map((highlight, i) => (
+                  <div
+                    key={i}
+                    className="rounded-xl p-3.5"
+                    style={{
+                      backgroundColor: "var(--arch-surface-elevated)",
+                      border: "1px solid var(--arch-border)",
+                    }}
+                  >
                     <span
-                      className="font-mono-tech text-xs mt-1 shrink-0"
-                      style={{ color: "var(--arch-text-dim)" }}
+                      className="mb-2 block font-mono-tech text-[10px] tracking-[0.12em]"
+                      style={{ color: "var(--arch-accent)" }}
                     >
-                      →
+                      0{i + 1}
                     </span>
                     <p
                       className="text-sm leading-relaxed"
                       style={{ color: "var(--arch-text-muted)" }}
                     >
-                      {bullet}
+                      {highlight}
                     </p>
-                  </li>
+                  </div>
                 ))}
-              </ul>
+              </div>
 
               {/* Stack Pills */}
               <div className="flex flex-wrap gap-1.5">

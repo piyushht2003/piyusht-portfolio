@@ -65,7 +65,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
           className="font-mono-tech text-[11px] tracking-[0.14em]"
           style={{ color: "var(--arch-rose)" }}
         >
-          03 · Projects
+          02 · Projects
         </span>
         <span
           className="font-mono-tech text-[11px]"

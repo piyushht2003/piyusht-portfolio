@@ -4,14 +4,12 @@ import { useEffect, useState } from "react";
 
 const SECTIONS = [
   { id: "home", code: "00", label: "Hero" },
-  { id: "about", code: "01", label: "Profile" },
-  { id: "experience", code: "02", label: "Experience" },
-  { id: "projects", code: "03", label: "Work" },
-  { id: "skills", code: "04", label: "Stack" },
-  { id: "insights", code: "05", label: "Insights" },
-  { id: "lab", code: "06", label: "Lab" },
-  { id: "x", code: "07", label: "On X" },
-  { id: "contact", code: "08", label: "Connect" },
+  { id: "experience", code: "01", label: "Experience" },
+  { id: "projects", code: "02", label: "Work" },
+  { id: "skills", code: "03", label: "Stack" },
+  { id: "kokomi", code: "04", label: "KOKOMI" },
+  { id: "x", code: "05", label: "On X" },
+  { id: "contact", code: "06", label: "Connect" },
 ] as const;
 
 export default function SectionRail() {

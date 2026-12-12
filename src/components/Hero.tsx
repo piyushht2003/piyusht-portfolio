@@ -1,14 +1,13 @@
 "use client";
 
 import { motion } from "motion/react";
-import { FiArrowDown, FiCommand, FiMail, FiMapPin } from "react-icons/fi";
-import { personalInfo } from "@/lib/data";
+import { FiArrowDown, FiBookOpen, FiMail, FiMapPin } from "react-icons/fi";
+import { personalInfo, education } from "@/lib/data";
 import { useTheme } from "./ThemeProvider";
 import HeroBanner from "./HeroBanner";
-import MarginNote from "./MarginNote";
 import GradientWord from "./GradientWord";
 
-export default function Hero({ onOpenCommand }: { onOpenCommand?: () => void }) {
+export default function Hero() {
   const { theme } = useTheme();
   const isLight = theme === "light";
 
@@ -18,11 +17,6 @@ export default function Hero({ onOpenCommand }: { onOpenCommand?: () => void }) 
       className="relative w-full pb-8"
       style={{ borderBottom: "1px solid var(--arch-border)" }}
     >
-      <MarginNote
-        text="Move cursor or click to ripple"
-        className="top-36"
-        rotate={-3}
-      />
 
       {/* Full-Bleed Edge-to-Edge Interactive Dithered Horizon Banner */}
       <motion.div
@@ -35,23 +29,9 @@ export default function Hero({ onOpenCommand }: { onOpenCommand?: () => void }) 
         }}
       >
         <HeroBanner />
-
-        {/* Subtle Corner Hint Pill */}
-        <div
-          className="absolute bottom-3 right-3 z-20 px-2.5 py-1 rounded-full font-mono-tech text-[10px] backdrop-blur-md pointer-events-none"
-          style={{
-            backgroundColor: isLight
-              ? "rgba(255,255,255,0.78)"
-              : "rgba(12,12,18,0.72)",
-            border: "1px solid var(--arch-border)",
-            color: "var(--arch-text-muted)",
-          }}
-        >
-          Click to ripple
-        </div>
       </motion.div>
 
-      {/* Friendly Personal Greeting */}
+      {/* Hero Introduction */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -89,59 +69,42 @@ export default function Hero({ onOpenCommand }: { onOpenCommand?: () => void }) 
             Piyush
           </span>
         </div>
-        {/* Greeting Row: Eyebrow + ✌️ followed by Availability & Location */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div className="inline-flex items-center gap-2.5">
-            <span
-              className="font-mono-tech text-sm sm:text-[15px] font-semibold uppercase tracking-[0.12em]"
-              style={{ color: "var(--arch-text)" }}
-            >
-              HEY, I&apos;M PIYUSH. WELCOME IN!
-            </span>
-            <span
-              aria-hidden="true"
-              className="inline-block text-xl sm:text-2xl leading-none shrink-0"
-            >
-              ✌️
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <div
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono-tech text-[11px]"
-              style={{
-                backgroundColor: isLight
-                  ? "rgba(5, 150, 105, 0.1)"
-                  : "rgba(52, 211, 153, 0.14)",
-                border: isLight
-                  ? "1px solid rgba(5, 150, 105, 0.25)"
-                  : "1px solid rgba(52, 211, 153, 0.32)",
-                color: isLight ? "#059669" : "#34D399",
-              }}
-            >
-              <span
-                className="w-1.5 h-1.5 rounded-full animate-pulse"
-                style={{ backgroundColor: isLight ? "#059669" : "#34D399" }}
-              />
-              <span>Open to opportunities</span>
-            </div>
-
-            <div
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono-tech text-[11px]"
-              style={{
-                backgroundColor: isLight
-                  ? "rgba(217, 119, 6, 0.1)"
-                  : "rgba(251, 191, 36, 0.14)",
-                border: isLight
-                  ? "1px solid rgba(217, 119, 6, 0.25)"
-                  : "1px solid rgba(251, 191, 36, 0.3)",
-                color: isLight ? "#D97706" : "#FBBF24",
-              }}
-            >
-              <FiMapPin size={11} />
-              <span>{personalInfo.location}, India</span>
-            </div>
-          </div>
+        {/* Availability & Profile Details */}
+        <div className="mb-5 flex flex-wrap items-center gap-2">
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono-tech text-[10px] sm:text-[11px]"
+            style={{
+              backgroundColor: isLight ? "rgba(5, 150, 105, 0.1)" : "rgba(52, 211, 153, 0.14)",
+              border: isLight ? "1px solid rgba(5, 150, 105, 0.25)" : "1px solid rgba(52, 211, 153, 0.32)",
+              color: isLight ? "#059669" : "#34D399",
+            }}
+          >
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full" style={{ backgroundColor: isLight ? "#059669" : "#34D399" }} />
+            Open to opportunities
+          </span>
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono-tech text-[10px] sm:text-[11px]"
+            style={{
+              backgroundColor: "var(--arch-amber-soft)",
+              border: "1px solid var(--arch-amber-border)",
+              color: "var(--arch-amber)",
+            }}
+          >
+            <FiMapPin size={11} />
+            {personalInfo.location}
+          </span>
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono-tech text-[10px] sm:text-[11px]"
+            style={{
+              backgroundColor: "var(--arch-surface-elevated)",
+              border: "1px solid var(--arch-border)",
+              color: "var(--arch-text-muted)",
+            }}
+            title={`${education.degree} in ${education.field} · ${education.institution} · ${education.graduationYear}`}
+          >
+            <FiBookOpen size={11} />
+            B.Tech CSE &apos;{education.graduationYear.slice(-2)}
+          </span>
         </div>
 
         {/* Friendly Headline */}
@@ -160,12 +123,10 @@ export default function Hero({ onOpenCommand }: { onOpenCommand?: () => void }) 
 
         {/* Conversational Bio Line */}
         <p
-          className="text-sm sm:text-[15px] leading-relaxed max-w-xl mb-6"
+          className="max-w-xl mb-6 text-sm sm:text-[15px] leading-relaxed"
           style={{ color: "var(--arch-text-muted)" }}
         >
-          Mostly found writing code, building random ideas, or trying to make
-          something look just right. I work mainly with React, Next.js, and
-          JavaScript.
+          I build things for the web with React and Next.js. I like playful interactions, clean interfaces, and making “good enough” just a little better.
         </p>
 
         {/* Action Pills */}
@@ -206,21 +167,7 @@ export default function Hero({ onOpenCommand }: { onOpenCommand?: () => void }) 
             See my work <FiArrowDown size={13} />
           </a>
 
-          {onOpenCommand && (
-            <button
-              type="button"
-              onClick={onOpenCommand}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-mono-tech text-[11px] transition-colors hover:bg-[var(--arch-surface-hover)] cursor-pointer"
-              style={{
-                backgroundColor: "var(--arch-surface)",
-                border: "1px solid var(--arch-border)",
-                color: "var(--arch-text-muted)",
-              }}
-            >
-              <FiCommand size={11} />
-              <span>K to jump</span>
-            </button>
-          )}
+
         </div>
       </motion.div>
     </section>
