@@ -71,6 +71,8 @@ export default function CommandPalette({
       { id: "nav-proj", group: "Navigate", label: "Selected Projects", hint: "#projects", icon: <FiArrowUpRight size={14} />, onSelect: () => jumpTo("projects") },
       { id: "nav-skills", group: "Navigate", label: "Stack & Skills", hint: "#skills", icon: <FiArrowUpRight size={14} />, onSelect: () => jumpTo("skills") },
       { id: "nav-insights", group: "Navigate", label: "Insights", hint: "#insights", icon: <FiArrowUpRight size={14} />, onSelect: () => jumpTo("insights") },
+      { id: "nav-lab", group: "Navigate", label: "Interactive Lab", hint: "#lab", icon: <FiArrowUpRight size={14} />, onSelect: () => jumpTo("lab") },
+      { id: "nav-x", group: "Navigate", label: "What I'm up to on X (@pxvush)", hint: "#x", icon: <FiArrowUpRight size={14} />, onSelect: () => jumpTo("x") },
       { id: "nav-contact", group: "Navigate", label: "Contact", hint: "#contact", icon: <FiArrowUpRight size={14} />, onSelect: () => jumpTo("contact") },
     ];
 
@@ -85,6 +87,10 @@ export default function CommandPalette({
         onSelectProject(proj);
       },
     }));
+
+    const xUrl =
+      personalInfo.socials.find((s) => s.icon === "twitter")?.href ||
+      "https://x.com/pxvush";
 
     const githubUrl = personalInfo.socials.find((s) => s.icon === "github")?.href || "https://github.com/piyushht2003";
     const linkedinUrl = personalInfo.socials.find((s) => s.icon === "linkedin")?.href || "https://www.linkedin.com/in/piyush-singh-thakur/";
@@ -150,6 +156,17 @@ export default function CommandPalette({
         icon: <FiLinkedin size={14} />,
         onSelect: () => {
           window.open(linkedinUrl, "_blank", "noopener,noreferrer");
+          onClose();
+        },
+      },
+      {
+        id: "act-x",
+        group: "Actions",
+        label: "Open X (@pxvush)",
+        hint: "external",
+        icon: <FiArrowUpRight size={14} />,
+        onSelect: () => {
+          window.open(xUrl, "_blank", "noopener,noreferrer");
           onClose();
         },
       },

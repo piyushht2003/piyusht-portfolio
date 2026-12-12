@@ -95,6 +95,11 @@ export const personalInfo: PersonalInfo = {
       icon: "linkedin",
     },
     {
+      label: "X",
+      href: "https://x.com/pxvush",
+      icon: "twitter",
+    },
+    {
       label: "Email",
       href: "mailto:piyushsinghthakur128@gmail.com",
       icon: "email",
@@ -446,4 +451,12 @@ export const stats: Stat[] = [
     value: "99.9%",
     label: "Uptime Maintained",
   },
+];
+
+// Paste 2-4 real tweet URLs from https://x.com/pxvush here to show them via X oEmbed
+// when X_BEARER_TOKEN or X_RSS_URL are not configured:
+export const xTweetUrls: string[] = [
+  "https://x.com/pxvush/status/2131680392164016158",
+  "https://x.com/pxvush/status/2131679762859032986",
+  "https://x.com/pxvush/status/2131677192396689725",
 ];

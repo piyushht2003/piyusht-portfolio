@@ -45,7 +45,7 @@ export default function Contact() {
           className="font-mono-tech text-[11px] tracking-[0.14em]"
           style={{ color: "var(--arch-rose)" }}
         >
-          06 · Say hello
+          08 · Say hello
         </span>
         <span
           className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full font-mono-tech text-[11px]"
@@ -205,9 +205,19 @@ export default function Contact() {
                 bg: isLight ? "rgba(234, 67, 53, 0.1)" : "rgba(251, 113, 133, 0.16)",
               },
               twitter: {
-                icon: <FiArrowUpRight size={12} />,
-                color: "var(--arch-text)",
-                bg: "var(--arch-surface-elevated)",
+                icon: (
+                  <svg
+                    width={11}
+                    height={11}
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                ),
+                color: isLight ? "#0284C7" : "#38BDF8",
+                bg: isLight ? "rgba(2, 132, 199, 0.1)" : "rgba(56, 189, 248, 0.16)",
               },
             } as const;
             const cfg = iconMap[social.icon];

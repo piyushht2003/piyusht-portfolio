@@ -12,6 +12,8 @@ const NAV_LINKS = [
   { label: "Work", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Insights", href: "#insights" },
+  { label: "Lab", href: "#lab" },
+  { label: "On X", href: "#x" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
@@ -121,12 +123,16 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
               const sectionId = link.href.replace("#", "");
               const isActive = activeSection === sectionId;
 
+              const isSecondary = sectionId === "lab" || sectionId === "x";
+
               return (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-tight transition-colors duration-200 whitespace-nowrap"
+                  className={`relative px-3 lg:px-3.5 py-1.5 rounded-full text-xs font-medium tracking-tight transition-colors duration-200 whitespace-nowrap ${
+                    isSecondary ? "hidden lg:inline-flex" : ""
+                  }`}
                   style={{
                     color: isActive
                       ? isLight

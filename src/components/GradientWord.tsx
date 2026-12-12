@@ -9,6 +9,8 @@ export type HeadingColorVariant =
   | "projects"
   | "stack"
   | "insights"
+  | "lab"
+  | "x"
   | "contact";
 
 const GRADIENTS: Record<
@@ -50,6 +52,18 @@ const GRADIENTS: Record<
     dark: "linear-gradient(120deg, #A3E635 0%, #4ADE80 100%)",
     fallbackLight: "#16A34A",
     fallbackDark: "#4ADE80",
+  },
+  lab: {
+    light: "linear-gradient(120deg, #2563EB 0%, #06B6D4 100%)",
+    dark: "linear-gradient(120deg, #60A5FA 0%, #22D3EE 100%)",
+    fallbackLight: "#2563EB",
+    fallbackDark: "#60A5FA",
+  },
+  x: {
+    light: "linear-gradient(120deg, #0284C7 0%, #4F46E5 100%)",
+    dark: "linear-gradient(120deg, #38BDF8 0%, #818CF8 100%)",
+    fallbackLight: "#0284C7",
+    fallbackDark: "#38BDF8",
   },
   contact: {
     light: "linear-gradient(120deg, #DB2777 0%, #7C3AED 100%)",

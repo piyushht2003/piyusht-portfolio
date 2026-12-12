@@ -10,6 +10,8 @@ import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import BeyondTheCode from "@/components/BeyondTheCode";
+import Playground from "@/components/Playground";
+import XPresence from "@/components/XPresence";
 import Contact from "@/components/Contact";
 import ScrollProgress from "@/components/ScrollProgress";
 import SectionRail from "@/components/SectionRail";
@@ -75,6 +77,10 @@ export default function Home() {
         <Skills />
         <div className="arch-dashed-band" />
         <BeyondTheCode />
+        <div className="arch-dashed-band" />
+        <Playground />
+        <div className="arch-dashed-band" />
+        <XPresence />
         <div className="arch-dashed-band" />
         <Contact />
       </div>
