@@ -177,7 +177,7 @@ export default function Contact() {
       </div>
 
       {/* Footer Bar */}
-      <footer className="px-6 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <footer className="px-8 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div
           className="font-mono-tech text-[11px]"
           style={{ color: "var(--arch-text-dim)" }}
