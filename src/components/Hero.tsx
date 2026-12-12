@@ -19,23 +19,20 @@ export default function Hero() {
     >
 
       {/* Full-Bleed Edge-to-Edge Interactive Dithered Horizon Banner */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      <div
         className="relative w-full h-56 sm:h-72 overflow-hidden"
         style={{
           borderBottom: "1px solid var(--arch-border)",
         }}
       >
         <HeroBanner />
-      </motion.div>
+      </div>
 
       {/* Hero Introduction */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.8, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         className="relative px-6 sm:px-8 pt-7"
       >
         {/* Playful Multiplayer Cursor Badge */}
@@ -126,7 +123,7 @@ export default function Hero() {
           className="max-w-xl mb-6 text-sm sm:text-[15px] leading-relaxed"
           style={{ color: "var(--arch-text-muted)" }}
         >
-          I build things for the web with React and Next.js. I like playful interactions, clean interfaces, and making “good enough” just a little better.
+          I work mostly with React and Next.js, and care a little too much about the details.
         </p>
 
         {/* Action Pills */}
@@ -173,3 +170,6 @@ export default function Hero() {
     </section>
   );
 }
+
+
+

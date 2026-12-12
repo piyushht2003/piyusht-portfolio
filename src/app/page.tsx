@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Preloader from "@/components/Preloader";
 import Navbar from "@/components/Navbar";
 import CustomCursor from "@/components/CustomCursor";
 import Hero from "@/components/Hero";
@@ -19,7 +18,6 @@ import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { Project } from "@/lib/data";
 
 export default function Home() {
-  const [loading, setLoading] = useState(true);
   const [commandOpen, setCommandOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
@@ -39,7 +37,6 @@ export default function Home() {
   return (
     <main className="dot-matrix-bg relative w-full min-h-screen overflow-x-clip transition-colors duration-300">
       <CustomCursor />
-      {loading && <Preloader onComplete={() => setLoading(false)} />}
       <ScrollProgress />
       <SectionRail />
       <Navbar />
@@ -81,3 +78,5 @@ export default function Home() {
     </main>
   );
 }
+
+

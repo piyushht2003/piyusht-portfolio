@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { motion } from "motion/react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
@@ -40,7 +41,10 @@ export default function Experience() {
   );
 
   return (
-    <section
+    <motion.section
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 1, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       ref={containerRef}
       id="experience"
       className="relative w-full"
@@ -194,6 +198,9 @@ export default function Experience() {
           );
         })}
       </div>
-    </section>
+    </motion.section>
   );
 }
+
+
+

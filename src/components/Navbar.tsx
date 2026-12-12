@@ -92,7 +92,40 @@ export default function Navbar() {
               className="transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-105"
             />
             <span className="text-xs sm:text-[13px] font-medium tracking-tight whitespace-nowrap">
-              Piyush
+              Hello! I&apos;m Piyush
+              <span className="ml-1 relative -top-0.5 inline-block -rotate-12">
+              <svg
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+                className="inline-block h-4 w-4 origin-[70%_70%] animate-[wave_2.4s_ease-in-out_infinite] motion-reduce:animate-none"
+                style={{ imageRendering: "pixelated" }}
+              >
+                <g fill="#9F3E60">
+                  <rect x="3" y="1" width="3" height="7" />
+                  <rect x="6" y="0" width="3" height="8" />
+                  <rect x="9" y="1" width="3" height="7" />
+                  <rect x="12" y="3" width="3" height="5" />
+                  <rect x="3" y="7" width="11" height="6" />
+                  <rect x="5" y="12" width="8" height="3" />
+                  <rect x="1" y="8" width="3" height="3" />
+                </g>
+                <g fill="#F28CB1">
+                  <rect x="4" y="2" width="1" height="5" />
+                  <rect x="7" y="1" width="1" height="6" />
+                  <rect x="10" y="2" width="1" height="5" />
+                  <rect x="13" y="4" width="1" height="3" />
+                  <rect x="4" y="8" width="9" height="4" />
+                  <rect x="6" y="13" width="5" height="1" />
+                  <rect x="2" y="9" width="1" height="1" />
+                </g>
+                <g fill="#FFE0EB">
+                  <rect x="4" y="2" width="1" height="2" />
+                  <rect x="7" y="1" width="1" height="3" />
+                  <rect x="5" y="8" width="2" height="1" />
+                </g>
+                <rect x="10" y="9" width="1" height="1" fill="#FFF5F8" />
+              </svg>
+              </span>
             </span>
           </a>
 
@@ -252,3 +285,10 @@ export default function Navbar() {
     </>
   );
 }
+
+
+
+
+
+
+
