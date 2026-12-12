@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import {
-  FiArrowUp,
   FiArrowUpRight,
   FiCheck,
   FiCopy,
@@ -28,9 +27,6 @@ export default function Contact() {
     setTimeout(() => setCopied(false), 1800);
   };
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   return (
     <section id="contact" className="relative w-full">
@@ -177,7 +173,7 @@ export default function Contact() {
       </div>
 
       {/* Footer Bar */}
-      <footer className="px-8 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <footer className="px-6 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div
           className="font-mono-tech text-[11px]"
           style={{ color: "var(--arch-text-dim)" }}
@@ -186,7 +182,7 @@ export default function Contact() {
           {personalInfo.firstName}
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex w-full flex-wrap items-center justify-center gap-2 sm:w-auto sm:justify-end sm:gap-4">
           {personalInfo.socials.map((social) => {
             const iconMap = {
               github: {
@@ -240,18 +236,6 @@ export default function Contact() {
             );
           })}
 
-          <button
-            type="button"
-            onClick={scrollToTop}
-            aria-label="Back to top"
-            className="w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer hover:bg-[var(--arch-accent-soft)]"
-            style={{
-              border: "1px solid var(--arch-border-strong)",
-              color: "var(--arch-text)",
-            }}
-          >
-            <FiArrowUp size={14} />
-          </button>
         </div>
       </footer>
     </section>
